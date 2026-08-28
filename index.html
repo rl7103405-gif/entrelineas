@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entre Líneas — Cuadros y regalos personalizados en Puebla</title>
+<meta name="description" content="Cuadros personalizados con figuras LEGO, arte en piedras, cajas de regalo, servilletas y etiquetas. Hechos a mano en Puebla, con envíos a todo México.">
+<meta name="theme-color" content="#FBF8F3">
+
+<!-- ⚠️ BORRAR ESTA LÍNEA CUANDO GABY APRUEBE Y HAYA FOTOS REALES.
+     Mientras, la página no aparece en Google: se llega solo por el link.
+     Es un borrador con fotos provisionales, sin precios y con su teléfono
+     de verdad — no debe encontrarse buscando "Entre Líneas Puebla". -->
+<meta name="robots" content="noindex, nofollow">
+
+<!-- Open Graph / redes -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Entre Líneas — Cuadros y regalos personalizados">
+<meta property="og:description" content="Piezas hechas a mano en Puebla: cuadros LEGO, arte en piedras, cajas, servilletas y etiquetas. Cuéntanos tu idea y la convertimos en un regalo.">
+<meta property="og:image" content="assets/galeria/03-lego-pareja.jpg">
+<meta property="og:locale" content="es_MX">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F7E9E5'/%3E%3Cpath d='M8 22c3-1 3-8 6-8s3 7 6 5.5S23 11 25 9' fill='none' stroke='%23BE7C72' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   SISTEMA DE DISEÑO
+   Cambiar la identidad completa del sitio son estas variables.
+   ============================================================ */
+:root{
+  /* Nada de negro: el texto es un café tibio. El negro puro es lo que
+     hacía que el sitio se sintiera duro. */
+  --tinta:#3D2B27;
+  --tinta-suave:#5C4741;
+  --gris:#6E5F59;           /* texto secundario — medido para pasar AA sobre crema */
+  --cacao:#4A3330;          /* el fondo de las secciones oscuras */
+  --crema:#FDF7F4;          /* fondo principal */
+  --hueso:#F9EDE8;          /* fondo alterno */
+  --arena:#EFDDD6;          /* bordes y separadores */
+
+  --rosa:#C98A80;           /* color de marca, para rellenos y adornos */
+  /* El rosa de marca no da contraste suficiente para texto blanco encima:
+     todo lo que lleve letra va en estos dos tonos, ya medidos contra AA. */
+  --rosa-fuerte:#A2564A;    /* fondo de botón y pastillas con texto blanco */
+  --rosa-borde:#BB7466;     /* borde de campos: 3:1 contra blanco, como pide AA */
+  --rosa-hondo:#95584E;     /* texto rosa sobre fondos claros */
+  --rosa-claro:#F0D9D3;
+  --rosa-fondo:#FAEDE8;     /* fondo de sección */
+  --rosa-humo:#FEF7F4;      /* fondo de campos */
+
+  --blanco:#FFFFFF;
+  --ambar:#8A6A1F;
+  --ambar-fondo:#FBF1DA;
+  --rojo:#9B3B32;
+  --rojo-fondo:#FBE9E7;
+  --verde-ok:#40705C;
+  --verde-fondo:#E8F1EC;
+
+  --display:'Cormorant Garamond', Georgia, serif;
+  --cuerpo:'Jost', 'Segoe UI', Arial, sans-serif;
+
+  /* Esquinas generosas y sombras difusas con tinte rosa */
+  --radio:14px;
+  --radio-lg:22px;
+  --pastilla:100px;
+  --sombra:0 26px 50px -32px rgba(150,95,85,.42);
+  --sombra-suave:0 14px 32px -22px rgba(150,95,85,.38);
+  --transicion:.35s cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  /* La cinta es un bucle infinito: acelerarla la vuelve un parpadeo.
+     Hay que detenerla, no correrla más rápido. */
+  .cinta__pista{animation:none !important;transform:none !important}
+}
+body{
+  margin:0;background:var(--crema);color:var(--tinta);
+  font-family:var(--cuerpo);font-weight:300;
+  font-size:clamp(1rem,.97rem + .16vw,1.05rem);line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.14;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(1.85rem,1.3rem + 2vw,2.9rem)}
+h3{font-size:clamp(1.2rem,1.08rem + .5vw,1.45rem)}
+p{margin:0 0 1.05em}
+p:last-child{margin-bottom:0}
+
+.contenedor{width:min(1240px,92%);margin:0 auto}
+section[id],main[id]{scroll-margin-top:5.5rem}
+
+/* Secciones más compactas que antes: en escritorio caben dos por pantalla */
+.seccion{padding:clamp(3.4rem,2.4rem + 4.4vw,6rem) 0}
+.seccion--hueso{background:var(--hueso)}
+.seccion--rosa{background:var(--rosa-fondo)}
+.seccion--tinta{background:var(--cacao);color:var(--hueso)}
+
+.kicker{
+  font-family:var(--cuerpo);font-size:.72rem;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--rosa-hondo);
+  margin:0 0 .8rem;display:block;
+}
+.seccion--tinta .kicker{color:var(--rosa-claro)}
+
+/* Encabezado de sección: en escritorio, título a la izquierda y texto
+   a la derecha. Es lo que hace que no se lea como una tira de teléfono. */
+.encabezado{
+  display:grid;gap:1.2rem clamp(2rem,1.4rem + 3vw,4rem);
+  align-items:end;margin-bottom:clamp(2rem,1.6rem + 1.6vw,3rem);
+  padding-bottom:1.6rem;
+}
+/* Trazo dibujado a mano en vez de una línea recta: es lo que le quita
+   dureza al encabezado y recuerda que las piezas son artesanales. */
+.encabezado h2::after{
+  content:"";display:block;width:104px;height:11px;margin-top:1rem;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='11'%3E%3Cpath d='M2 7c9-6.5 17 4 26-1s17 5.5 26 .5 17 4 24-1.5' fill='none' stroke='%23C98A80' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center;
+}
+.seccion--tinta .encabezado h2::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='11'%3E%3Cpath d='M2 7c9-6.5 17 4 26-1s17 5.5 26 .5 17 4 24-1.5' fill='none' stroke='%23F0D9D3' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.encabezado p{color:var(--gris);margin:0}
+.seccion--tinta .encabezado p{color:#D6C7C1}
+@media (min-width:900px){
+  .encabezado{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .encabezado p{padding-bottom:.35rem}
+}
+
+/* --- Botones --- */
+/* Pastilla y minúsculas: las mayúsculas con mucho espaciado son
+   justamente lo que se leía "duro". */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  font-family:var(--cuerpo);font-size:.95rem;font-weight:500;
+  letter-spacing:.01em;text-decoration:none;
+  padding:.92rem 1.75rem;border-radius:var(--pastilla);border:1px solid transparent;
+  cursor:pointer;transition:var(--transicion);
+}
+.btn--principal{background:var(--rosa-fuerte);color:#fff;box-shadow:0 14px 28px -16px rgba(169,108,98,.75)}
+.btn--principal:hover{background:var(--rosa-hondo);transform:translateY(-2px)}
+.btn--linea{background:var(--blanco);color:var(--rosa-hondo);border-color:var(--rosa-claro)}
+.btn--linea:hover{background:var(--rosa-fondo);border-color:var(--rosa-fuerte);transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--rosa-hondo);outline-offset:3px;
+}
+/* Sobre los fondos oscuros el rosa hondo no se ve: ahí el foco va claro */
+.pie a:focus-visible,.visor button:focus-visible,.seccion--tinta a:focus-visible{
+  outline-color:var(--rosa-claro);
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:60;
+  background:rgba(254,247,244,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;transition:var(--transicion);
+}
+.nav.compacta{border-bottom-color:var(--rosa-claro);box-shadow:var(--sombra-suave)}
+/* min-width:0 en los dos hijos: sin eso un flex item se niega a encogerse
+   por debajo de su contenido y el botón termina saliéndose de la pantalla
+   cuando el usuario tiene zoom o escalado de Windows. */
+.nav__fila{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.95rem 0;min-width:0}
+.nav__fila > *{min-width:0}
+.marca{display:flex;align-items:center;gap:.7rem;text-decoration:none;flex:0 1 auto}
+.marca__glifo{width:34px;height:34px;flex:0 0 auto}
+.marca__texto{font-family:var(--display);font-size:1.4rem;letter-spacing:.02em;line-height:1}
+.marca__texto small{display:block;font-family:var(--cuerpo);font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--rosa-hondo);margin-top:.24rem;font-weight:400}
+/* El espacio entre enlaces cede antes de que algo se salga */
+.nav__enlaces{display:flex;align-items:center;gap:clamp(.85rem,.1rem + 1.3vw,1.9rem);list-style:none;margin:0;padding:0}
+.nav__enlaces a{font-size:.96rem;letter-spacing:.01em;text-decoration:none;color:var(--tinta-suave);transition:var(--transicion)}
+.nav__enlaces a:hover{color:var(--rosa-hondo)}
+/* La regla de los enlaces de la nav gana por especificidad y le comía
+   el blanco al botón: hay que devolvérselo aquí. */
+.nav__enlaces a.nav__cta{color:#fff;padding:.68rem 1.3rem;font-size:.9rem}
+.nav__enlaces a.nav__cta:hover{color:#fff}
+.nav__toggle{display:none;background:none;border:0;padding:.5rem;cursor:pointer}
+.nav__toggle span{display:block;width:24px;height:1.5px;background:var(--tinta);margin:5px 0;transition:var(--transicion)}
+.nav.abierta .nav__toggle span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.nav.abierta .nav__toggle span:nth-child(2){opacity:0}
+.nav.abierta .nav__toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* El menú completo pide harto ancho. Se cambia a botón de menú bastante
+   antes de que apriete: entre 1180 y 940 nunca sobró espacio de verdad,
+   y con zoom o escalado de pantalla ahí es donde se rompía. */
+@media (max-width:1180px){
+  .nav__toggle{display:block}
+  .nav__enlaces{
+    position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+    background:var(--rosa-humo);border-bottom:1px solid var(--rosa-claro);
+    max-height:0;overflow:hidden;
+    /* visibility oculta también los enlaces del recorrido con Tab */
+    visibility:hidden;transition:max-height .4s ease, visibility 0s .4s;
+  }
+  .nav.abierta .nav__enlaces{max-height:80vh;visibility:visible;transition:max-height .4s ease, visibility 0s}
+  .nav__enlaces li{border-top:1px solid var(--rosa-claro)}
+  .nav__enlaces a{display:block;padding:1.05rem 4%}
+  .nav__enlaces .nav__cta{margin:1rem 4% 1.4rem;justify-content:center}
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  padding:clamp(6.5rem,5rem + 7vw,9rem) 0 clamp(3rem,2.4rem + 2.4vw,4.5rem);
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse 70% 60% at 82% 18%, var(--rosa-fondo) 0%, rgba(248,234,229,0) 62%),
+    linear-gradient(180deg, var(--rosa-humo) 0%, var(--crema) 60%);
+}
+.hero__rejilla{display:grid;gap:clamp(2.2rem,1.6rem + 3vw,3.8rem);align-items:center;position:relative}
+@media (min-width:960px){ .hero__rejilla{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)} }
+
+.hero h1{font-size:clamp(2.35rem,1.6rem + 3vw,3.85rem);margin-bottom:1.2rem;text-wrap:balance;max-width:15ch}
+.hero h1 em{font-style:italic;color:var(--rosa-fuerte)}
+.hero__texto{max-width:38ch;color:var(--tinta-suave);font-size:1.08rem;margin-bottom:1.9rem}
+.hero__botones{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:2.2rem}
+.hero__datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1.4rem;border-top:1px solid var(--rosa-claro);padding-top:1.5rem}
+.dato strong{display:block;font-family:var(--display);font-size:1.55rem;font-weight:500;line-height:1.2;color:var(--rosa-hondo)}
+.dato span{font-size:.86rem;letter-spacing:.01em;color:var(--gris)}
+
+/* Dos marcos encimados: en escritorio da volumen; en celular se apila uno */
+.hero__marcos{position:relative;display:grid;gap:1rem}
+@media (min-width:620px){
+  .hero__marcos{grid-template-columns:1.12fr .88fr;align-items:center;gap:1.2rem}
+}
+.marco{position:relative;padding:clamp(.7rem,.45rem + 1.1vw,1.25rem);background:var(--blanco);box-shadow:var(--sombra);border:1px solid var(--arena);margin:0;border-radius:var(--radio-lg)}
+.marco::after{content:"";position:absolute;inset:clamp(.35rem,.22rem + .55vw,.62rem);border:1px solid var(--rosa-claro);border-radius:calc(var(--radio-lg) - 6px);pointer-events:none}
+.marco img{aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:calc(var(--radio-lg) - 10px)}
+.marco--menor{display:none}
+@media (min-width:620px){ .marco--menor{display:block;transform:translateY(1.6rem)} }
+.marco__pie{
+  position:absolute;bottom:-.8rem;left:50%;transform:translateX(-50%);
+  background:var(--rosa-fuerte);color:#fff;font-size:.78rem;letter-spacing:.01em;
+  padding:.42rem 1.05rem;white-space:nowrap;border-radius:var(--pastilla);
+  box-shadow:0 10px 20px -14px rgba(169,108,98,.9);
+}
+
+/* ============================================================
+   CINTA
+   ============================================================ */
+.cinta{background:var(--rosa-claro);color:#8C5049;padding:.95rem 0;overflow:hidden}
+.cinta__pista{display:flex;width:max-content;animation:desliza 34s linear infinite}
+.cinta__grupo{display:flex;align-items:center;gap:2.4rem;padding-right:2.4rem}
+.cinta__grupo span{font-family:var(--display);font-size:1.12rem;font-style:italic;white-space:nowrap}
+.cinta__grupo i{width:5px;height:5px;background:var(--rosa);border-radius:50%;flex:0 0 auto}
+@keyframes desliza{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.cinta:hover .cinta__pista{animation-play-state:paused}
+
+/* ============================================================
+   CATÁLOGO — tarjetas con foto
+   ============================================================ */
+.catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:1.3rem}
+@media (min-width:1080px){ .catalogo{grid-template-columns:repeat(3,1fr)} }
+
+.pieza{
+  background:var(--blanco);border:1px solid var(--arena);border-radius:var(--radio-lg);
+  display:flex;flex-direction:column;transition:var(--transicion);overflow:hidden;
+  box-shadow:0 10px 26px -24px rgba(150,95,85,.5);
+}
+.pieza:hover{transform:translateY(-5px);box-shadow:var(--sombra);border-color:var(--rosa-claro)}
+.pieza__foto{position:relative;overflow:hidden;background:var(--rosa-fondo)}
+.pieza__foto img{aspect-ratio:4/3;object-fit:cover;width:100%;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.pieza:hover .pieza__foto img{transform:scale(1.04)}
+/* Panel para la categoría que todavía no tiene foto propia */
+.pieza__foto--trazo{
+  aspect-ratio:4/3;display:grid;place-items:center;
+  background:linear-gradient(140deg, var(--rosa-fondo) 0%, var(--rosa-claro) 100%);
+}
+.pieza__foto--trazo svg{width:52%;max-width:180px;height:auto}
+.pieza__num{
+  position:absolute;top:.75rem;left:.75rem;z-index:2;
+  background:rgba(255,255,255,.94);color:var(--rosa-hondo);
+  font-family:var(--display);font-size:.9rem;letter-spacing:.06em;
+  width:1.9rem;height:1.9rem;display:grid;place-items:center;border-radius:50%;
+  box-shadow:0 6px 14px -10px rgba(150,95,85,.8);
+}
+.pieza__cuerpo{padding:1.5rem 1.4rem 1.5rem;display:flex;flex-direction:column;flex:1}
+.pieza h3{margin-bottom:.55rem}
+.pieza p{color:var(--gris);font-size:.94rem;flex:1;margin-bottom:1rem}
+.pieza__lista{list-style:none;margin:0 0 1.2rem;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.pieza__lista li{font-size:.8rem;letter-spacing:.01em;color:var(--rosa-hondo);background:var(--rosa-fondo);padding:.28rem .72rem;border-radius:var(--pastilla)}
+.pieza__pedir{
+  font-size:.92rem;letter-spacing:.01em;text-decoration:none;
+  color:var(--rosa-hondo);background:var(--rosa-fondo);border:1px solid transparent;
+  padding:.6rem 1.2rem;border-radius:var(--pastilla);
+  align-self:flex-start;cursor:pointer;
+  font-family:var(--cuerpo);font-weight:500;transition:var(--transicion);
+}
+.pieza__pedir:hover{background:var(--rosa-fuerte);color:#fff}
+
+/* ============================================================
+   PROCESO
+   ============================================================ */
+.proceso{display:grid;grid-template-columns:repeat(auto-fit,minmax(214px,1fr));gap:1.8rem;counter-reset:paso}
+.paso{
+  position:relative;padding:1.6rem 1.4rem 1.5rem;
+  background:rgba(255,255,255,.055);border:1px solid rgba(240,217,211,.14);
+  border-radius:var(--radio-lg);
+}
+.paso::before{
+  counter-increment:paso;content:counter(paso);
+  display:grid;place-items:center;width:2rem;height:2rem;margin-bottom:.9rem;
+  background:var(--rosa-fuerte);color:#fff;border-radius:50%;
+  font-family:var(--display);font-size:1.02rem;
+}
+.paso h3{margin-bottom:.6rem;color:var(--hueso)}
+.paso p{color:#D6C7C1;font-size:.94rem}
+
+/* ============================================================
+   OCASIONES
+   ============================================================ */
+.ocasiones{display:flex;flex-wrap:wrap;gap:.6rem}
+.ocasion{
+  font-size:.92rem;letter-spacing:.01em;color:var(--rosa-hondo);
+  border:1px solid var(--rosa-claro);background:var(--blanco);
+  padding:.68rem 1.3rem;border-radius:var(--pastilla);cursor:pointer;
+  font-family:var(--cuerpo);transition:var(--transicion);
+  box-shadow:0 8px 18px -16px rgba(150,95,85,.6);
+}
+.ocasion:hover{background:var(--rosa-fuerte);border-color:var(--rosa-fuerte);color:#fff;transform:translateY(-2px)}
+
+/* ============================================================
+   GALERÍA
+   ============================================================ */
+.galeria{columns:4 250px;column-gap:1rem}
+.galeria__item{
+  break-inside:avoid;margin:0 0 1rem;padding:0;border:1px solid var(--arena);
+  font:inherit;line-height:inherit;color:inherit;text-align:left;
+  background:var(--blanco);cursor:zoom-in;display:block;width:100%;
+  transition:var(--transicion);position:relative;overflow:hidden;
+  border-radius:var(--radio-lg);box-shadow:0 10px 26px -24px rgba(150,95,85,.5);
+}
+.galeria__item img{width:100%;height:auto;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.galeria__item:hover{box-shadow:var(--sombra);border-color:var(--rosa-claro)}
+.galeria__item:hover img{transform:scale(1.035)}
+.galeria__pie{
+  font-size:.87rem;letter-spacing:.01em;color:var(--rosa-hondo);
+  padding:.75rem .95rem;text-align:left;
+}
+.aviso-fotos{margin-top:1.6rem;font-size:.84rem;color:var(--gris);border-left:2px solid var(--rosa);padding-left:1rem}
+
+/* Lightbox */
+.visor{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:rgba(61,43,39,.94);padding:5vh 5vw}
+.visor[open]{display:grid}
+.visor img{max-width:100%;max-height:78vh;object-fit:contain;box-shadow:var(--sombra);border-radius:var(--radio)}
+.visor__pie{color:var(--rosa-claro);font-size:.8rem;letter-spacing:.08em;text-align:center;margin-top:1.1rem}
+.visor__cerrar,.visor__nav{
+  position:absolute;background:none;border:1px solid rgba(235,210,204,.4);color:var(--rosa-claro);
+  width:46px;height:46px;border-radius:50%;cursor:pointer;font-size:1.3rem;line-height:1;
+  display:grid;place-items:center;transition:var(--transicion);
+}
+.visor__cerrar:hover,.visor__nav:hover{background:rgba(235,210,204,.16);color:#fff}
+.visor__cerrar{top:1.5rem;right:1.5rem}
+.visor__nav--prev{left:1.2rem;top:50%;transform:translateY(-50%)}
+.visor__nav--next{right:1.2rem;top:50%;transform:translateY(-50%)}
+
+/* ============================================================
+   FORMULARIO DE PEDIDO
+   ============================================================ */
+.pedido{display:grid;gap:clamp(2rem,1.6rem + 2.4vw,3.2rem);align-items:start}
+@media (min-width:1000px){ .pedido{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)} }
+
+.pedido__aparte h2{margin-bottom:1rem}
+.pedido__aparte p{color:var(--tinta-suave)}
+.pedido__pasos{list-style:none;margin:1.6rem 0 0;padding:0}
+.pedido__pasos li{
+  display:flex;gap:.8rem;align-items:flex-start;padding:.85rem 0;
+  border-top:1px solid var(--rosa-claro);font-size:.93rem;color:var(--tinta-suave);
+}
+.pedido__pasos li::before{content:"—";color:var(--rosa);flex:0 0 auto}
+
+.forma{
+  background:var(--blanco);border:1px solid var(--arena);border-radius:var(--radio-lg);
+  padding:clamp(1.4rem,1.1rem + 1.4vw,2.3rem);box-shadow:var(--sombra);
+  display:grid;gap:0 1.3rem;
+}
+/* En escritorio el formulario va a dos columnas: se ve completo sin bajar */
+@media (min-width:640px){ .forma{grid-template-columns:1fr 1fr} }
+.campo{margin-bottom:1.2rem;min-width:0}
+.campo--ancho{grid-column:1 / -1}
+.campo--oculto{display:none}
+/* Minúsculas y tamaño normal: una etiqueta en mayúsculas apretadas
+   se lee como formulario de trámite, no como una conversación. */
+.campo label,.leyenda{
+  display:block;font-size:.96rem;font-weight:400;letter-spacing:.01em;
+  color:var(--tinta);margin-bottom:.45rem;
+}
+.campo .ayuda{display:block;font-size:.79rem;color:var(--gris);letter-spacing:0;text-transform:none;font-weight:300;margin-top:.35rem}
+.campo input,.campo select,.campo textarea{
+  width:100%;font-family:var(--cuerpo);font-size:1rem;font-weight:300;color:var(--tinta);
+  background:var(--rosa-humo);border:1px solid var(--rosa-borde);border-radius:var(--radio);
+  padding:.85rem 1rem;transition:var(--transicion);
+}
+.campo input:focus,.campo select:focus,.campo textarea:focus{background:var(--blanco);border-color:var(--rosa-fuerte)}
+.campo textarea{resize:vertical;min-height:92px;line-height:1.6}
+.campo select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239C5D55' stroke-width='1.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .95rem center;padding-right:2.5rem}
+.contador{font-size:.73rem;color:var(--gris);text-align:right;margin-top:.3rem}
+.contador.lleno{color:#7E601B}
+
+.opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem}
+.opcion{position:relative}
+.opcion input{position:absolute;opacity:0;width:0;height:0}
+.opcion span{
+  display:block;text-align:center;font-size:.92rem;padding:.82rem .7rem;
+  /* El borde de un control debe alcanzar 3:1 para distinguirse del fondo */
+  border:1px solid var(--rosa-borde);border-radius:var(--pastilla);background:var(--rosa-humo);
+  cursor:pointer;transition:var(--transicion);
+}
+.opcion input:checked + span{border-color:var(--rosa-fuerte);background:var(--rosa-fuerte);color:#fff;font-weight:400}
+.opcion input:focus-visible + span{outline:2px solid var(--rosa-hondo);outline-offset:3px}
+
+.semaforo{
+  display:none;margin:0 0 1.2rem;padding:.9rem 1rem;border-radius:var(--radio);
+  font-size:.9rem;line-height:1.55;border-left:3px solid;grid-column:1 / -1;
+}
+.semaforo[data-estado]{display:block}
+.semaforo[data-estado="ok"]{background:var(--verde-fondo);border-color:var(--verde-ok);color:var(--verde-ok)}
+.semaforo[data-estado="ajustado"]{background:var(--ambar-fondo);border-color:var(--ambar);color:var(--ambar)}
+.semaforo[data-estado="invalido"]{background:var(--rojo-fondo);border-color:var(--rojo);color:var(--rojo)}
+.semaforo strong{font-weight:500}
+
+.resumen textarea{min-height:172px;font-size:.85rem;line-height:1.6;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.forma__acciones{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;grid-column:1 / -1}
+.forma__acciones .btn{flex:1 1 190px}
+.nota-legal{font-size:.77rem;color:var(--gris);margin-top:1rem;line-height:1.6;grid-column:1 / -1}
+/* Se queda siempre en el árbol de accesibilidad —vacío no ocupa espacio—
+   para que los lectores de pantalla anuncien el cambio de texto. */
+.copiado{font-size:.8rem;color:var(--verde-ok);margin-top:.7rem;grid-column:1 / -1}
+.copiado:empty{margin-top:0}
+.copiado.error{color:var(--rojo)}
+
+/* ============================================================
+   PREGUNTAS — dos columnas en escritorio
+   ============================================================ */
+.preguntas{display:grid;gap:0 clamp(2rem,1.4rem + 2.6vw,3.5rem)}
+@media (min-width:900px){ .preguntas{grid-template-columns:1fr 1fr} }
+.pregunta{border-top:1px solid var(--arena)}
+.pregunta:last-child{border-bottom:1px solid var(--arena)}
+@media (min-width:900px){ .pregunta:nth-last-child(2){border-bottom:1px solid var(--arena)} }
+.pregunta summary{
+  cursor:pointer;padding:1.15rem 2.4rem 1.15rem 0;position:relative;list-style:none;
+  font-family:var(--display);font-size:1.15rem;transition:var(--transicion);
+}
+.pregunta summary::-webkit-details-marker{display:none}
+.pregunta summary::after{
+  content:"+";position:absolute;right:.3rem;top:50%;transform:translateY(-50%);
+  color:var(--rosa);font-family:var(--cuerpo);font-size:1.3rem;font-weight:300;transition:var(--transicion);
+}
+.pregunta[open] summary::after{content:"–"}
+.pregunta summary:hover{color:var(--rosa-hondo)}
+.pregunta__cuerpo{padding:0 2.4rem 1.4rem 0;color:var(--gris);font-size:.95rem}
+
+/* ============================================================
+   PIE
+   ============================================================ */
+.pie{background:var(--cacao);color:#D6C7C1;padding:clamp(3rem,2.6rem + 2.4vw,4.5rem) 0 1.8rem}
+.pie__rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.2rem;margin-bottom:2.6rem}
+.pie h3{color:var(--rosa-claro);font-size:1.15rem;font-family:var(--display);font-weight:500;letter-spacing:.01em;margin-bottom:.9rem}
+.pie a{color:#D6C7C1;text-decoration:none;transition:var(--transicion)}
+.pie a:hover{color:var(--rosa-claro)}
+.pie ul{list-style:none;margin:0;padding:0}
+.pie li{margin-bottom:.55rem;font-size:.93rem}
+.pie__marca .marca__texto{color:var(--hueso)}
+.pie__marca .marca__texto small{color:var(--rosa-claro)}
+.pie__marca p{margin-top:1rem;font-size:.92rem;max-width:34ch}
+.pie__base{border-top:1px solid rgba(244,238,229,.14);padding-top:1.6rem;font-size:.8rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+
+/* Botón flotante */
+.flotante{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:70;
+  display:inline-flex;align-items:center;gap:.55rem;
+  background:#25D366;color:#0B2C18;text-decoration:none;
+  padding:.8rem 1.2rem;border-radius:100px;box-shadow:0 12px 30px -12px rgba(37,211,102,.75);
+  font-size:.81rem;font-weight:500;letter-spacing:.04em;transition:var(--transicion);
+}
+.flotante:hover{transform:translateY(-3px);box-shadow:0 18px 36px -14px rgba(37,211,102,.85)}
+.flotante svg{width:20px;height:20px;flex:0 0 auto}
+@media (max-width:520px){.flotante span{display:none}.flotante{padding:1rem;border-radius:50%}}
+
+/* Aparición al hacer scroll (degrada bien sin JS) */
+.aparece{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+.aparece.visible{opacity:1;transform:none}
+.no-js .aparece{opacity:1;transform:none}
+</style>
+</head>
+
+<body class="no-js">
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<header class="nav" id="nav">
+  <div class="contenedor nav__fila">
+    <a class="marca" href="#inicio" aria-label="Entre Líneas, inicio">
+      <!-- Marco con un trazo continuo adentro: "entre líneas".
+           Provisional hasta que Gaby pase su logo real. -->
+      <svg class="marca__glifo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="2.5" y="1.5" width="35" height="37" rx="6" fill="none" stroke="#3D2B27" stroke-width="1.3"/>
+        <rect x="6.5" y="5.5" width="27" height="29" rx="3.5" fill="none" stroke="#F0D9D3" stroke-width="1"/>
+        <path d="M11 27c3.5-1 3.5-8 7-8s3.5 7 7 5.5 2.5-9 4-11" fill="none" stroke="#C98A80" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span class="marca__texto">Entre Líneas<small>Puebla</small></span>
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <ul class="nav__enlaces" id="menu">
+        <li><a href="#piezas">Qué hacemos</a></li>
+        <li><a href="#proceso">Cómo se hace</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a class="btn btn--principal nav__cta" href="#pedido">Pedir mi pieza</a></li>
+      </ul>
+    </nav>
+
+    <button class="nav__toggle" id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="hero">
+    <div class="contenedor hero__rejilla">
+      <div>
+        <span class="kicker">Hecho a mano en Puebla</span>
+        <h1>Regalos que dicen lo que <em>no cabe</em> en una tarjeta.</h1>
+        <p class="hero__texto">Convertimos a tu familia, a tu pareja o a tu equipo en una pieza para colgar: figuras, piedras del río y papel, armados uno por uno.</p>
+        <div class="hero__botones">
+          <a class="btn btn--principal" href="#pedido">Cuéntanos tu idea</a>
+          <a class="btn btn--linea" href="#piezas">Ver qué hacemos</a>
+        </div>
+        <div class="hero__datos">
+          <div class="dato"><strong>Pieza única</strong><span>Ninguna se repite</span></div>
+          <div class="dato"><strong>Todo México</strong><span>Envíos por paquetería</span></div>
+          <div class="dato"><strong>Sin costo</strong><span>Cotizamos tu idea</span></div>
+        </div>
+      </div>
+
+      <div class="hero__marcos">
+        <figure class="marco">
+          <img src="assets/galeria/03-lego-pareja.jpg" alt="Cuadro personalizado con dos figuras de LEGO que representan a una pareja, con sus nombres escritos a mano.">
+          <figcaption class="marco__pie">Aniversario · Isa &amp; Santi</figcaption>
+        </figure>
+        <figure class="marco marco--menor">
+          <img src="assets/galeria/05-piedras-cable.jpg" alt="Cuadro de marco negro con pajaritos hechos de piedras sobre líneas que simulan cables de luz.">
+          <figcaption class="marco__pie">Arte en piedras</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CINTA
+       ============================================================ -->
+  <div class="cinta" aria-hidden="true">
+    <div class="cinta__pista" id="cinta"></div>
+  </div>
+
+  <!-- ============================================================
+       QUÉ HACEMOS
+       ============================================================ -->
+  <section class="seccion" id="piezas">
+    <div class="contenedor">
+      <div class="encabezado aparece">
+        <div>
+          <span class="kicker">Qué hacemos</span>
+          <h2>Seis maneras de regalar<br>algo que nadie más tiene.</h2>
+        </div>
+        <p>Todo se hace a la medida: tú nos dices quiénes son, qué ocasión es y qué frase quieres, y nosotras lo armamos. No hay dos piezas iguales porque no hay dos historias iguales.</p>
+      </div>
+
+      <div class="catalogo">
+        <article class="pieza aparece">
+          <div class="pieza__foto">
+            <span class="pieza__num">01</span>
+            <img src="assets/galeria/03-lego-pareja.jpg" alt="Dos figuras de LEGO que representan a una pareja, con sus nombres escritos a mano." loading="lazy" decoding="async">
+          </div>
+          <div class="pieza__cuerpo">
+            <h3>Cuadros con figuras LEGO</h3>
+            <p>Cada persona se convierte en una figura: su ropa, su pelo, lo que le gusta. Van montadas sobre un fondo diseñado para la ocasión, con nombres y fecha.</p>
+            <ul class="pieza__lista"><li>Parejas</li><li>Familias</li><li>Graduación</li><li>Mascotas</li></ul>
+            <button class="pieza__pedir" data-pieza="lego">Pedir esta pieza</button>
+          </div>
+        </article>
+
+        <article class="pieza aparece">
+          <div class="pieza__foto">
+            <span class="pieza__num">02</span>
+            <img src="assets/galeria/04-piedras-pajaritos.jpg" alt="Dos cuadros de marco verde oscuro con pajaritos de piedra sobre ramas y frases escritas a mano." loading="lazy" decoding="async">
+          </div>
+          <div class="pieza__cuerpo">
+            <h3>Arte en piedras</h3>
+            <p>Piedras y ramas reales acomodadas para formar pajaritos, familias o escenas, con una frase escrita a mano. Marco profundo, fondo de lino.</p>
+            <ul class="pieza__lista"><li>Pajaritos</li><li>Familia</li><li>Frases</li><li>Duelo</li></ul>
+            <button class="pieza__pedir" data-pieza="piedras">Pedir esta pieza</button>
+          </div>
+        </article>
+
+        <article class="pieza aparece">
+          <div class="pieza__foto">
+            <span class="pieza__num">03</span>
+            <img src="assets/galeria/06-caja-personalizada.jpg" alt="Caja de regalo blanca abierta, impresa por dentro con una leyenda personalizada." loading="lazy" decoding="async">
+          </div>
+          <div class="pieza__cuerpo">
+            <h3>Cajas de regalo</h3>
+            <p>Cajas rígidas con imán, impresas con el nombre, la fecha o el motivo. Se entregan listas para llenar, con listón del color que elijas.</p>
+            <ul class="pieza__lista"><li>Día del padre</li><li>Bodas</li><li>Temporada</li><li>Empresarial</li></ul>
+            <button class="pieza__pedir" data-pieza="cajas">Pedir esta pieza</button>
+          </div>
+        </article>
+
+        <article class="pieza aparece">
+          <div class="pieza__foto">
+            <span class="pieza__num">04</span>
+            <img src="assets/galeria/02-lego-empresarial.jpg" alt="Cuadro personalizado para una empresa: figura de LEGO, tractor y hojas bajo un logotipo impreso." loading="lazy" decoding="async">
+          </div>
+          <div class="pieza__cuerpo">
+            <h3>Regalo empresarial</h3>
+            <p>La misma idea, para tu empresa: el logo, el puesto y la figura de cada persona. Sirve para reconocimientos, aniversarios y despedidas.</p>
+            <ul class="pieza__lista"><li>Reconocimientos</li><li>Bienvenidas</li><li>Volumen</li></ul>
+            <button class="pieza__pedir" data-pieza="empresarial">Pedir esta pieza</button>
+          </div>
+        </article>
+
+        <article class="pieza aparece">
+          <div class="pieza__foto">
+            <span class="pieza__num">05</span>
+            <img src="assets/galeria/01-lego-futbol.jpg" alt="Cuadro con marco blanco y figuras de LEGO futbolistas frente a una imagen impresa de un estadio." loading="lazy" decoding="async">
+          </div>
+          <div class="pieza__cuerpo">
+            <h3>Afición y equipos</h3>
+            <p>Para el que vive por su equipo: su figura con el uniforme, el escudo y el momento que no olvida, sobre el fondo que él elegiría.</p>
+            <ul class="pieza__lista"><li>Futbol</li><li>Ídolos</li><li>Equipos</li></ul>
+            <button class="pieza__pedir" data-pieza="lego">Pedir esta pieza</button>
+          </div>
+        </article>
+
+        <article class="pieza aparece">
+          <div class="pieza__foto pieza__foto--trazo">
+            <span class="pieza__num">06</span>
+            <!-- Panel de marca mientras no haya foto propia de esta línea -->
+            <svg viewBox="0 0 200 150" aria-hidden="true">
+              <rect x="24" y="18" width="152" height="114" fill="none" stroke="#A96C62" stroke-width="1.4" opacity=".55"/>
+              <path d="M46 104c18-6 16-46 34-46s18 40 36 30 12-50 22-58" fill="none" stroke="#A96C62" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="150" cy="44" r="5" fill="#9C5D55" opacity=".7"/>
+            </svg>
+          </div>
+          <div class="pieza__cuerpo">
+            <h3>Servilletas y etiquetas</h3>
+            <p>El detalle que amarra la mesa de tu evento: servilletas con el nombre y la fecha, y etiquetas adhesivas para botellas, frascos y recuerdos.</p>
+            <ul class="pieza__lista"><li>Bautizos</li><li>Bodas</li><li>Botellas</li><li>Recuerdos</li></ul>
+            <button class="pieza__pedir" data-pieza="servilletas">Pedir esta pieza</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROCESO
+       ============================================================ -->
+  <section class="seccion seccion--tinta" id="proceso">
+    <div class="contenedor">
+      <div class="encabezado aparece">
+        <div>
+          <span class="kicker">Cómo se hace</span>
+          <h2>De tu idea a la pared,<br>en cuatro pasos.</h2>
+        </div>
+        <p>No necesitas llegar con el diseño resuelto. Basta con que nos cuentes de quién es y para qué es.</p>
+      </div>
+
+      <div class="proceso">
+        <div class="paso aparece">
+          <h3>Nos cuentas</h3>
+          <p>Llenas el formulario de esta página o nos escribes por WhatsApp. Entre más nos digas de las personas, mejor queda la pieza.</p>
+        </div>
+        <div class="paso aparece">
+          <h3>Te cotizamos</h3>
+          <p>Te confirmamos el precio, el tamaño y la fecha real de entrega. Hasta ahí no hay ningún compromiso.</p>
+        </div>
+        <div class="paso aparece">
+          <h3>Aprobamos el diseño</h3>
+          <p>Te mandamos cómo va a quedar antes de armarla. Si algo no se parece, se cambia.</p>
+        </div>
+        <div class="paso aparece">
+          <h3>Se arma y se entrega</h3>
+          <p>La armamos a mano, la empacamos y te la entregamos en Puebla o la mandamos por paquetería.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       OCASIONES
+       ============================================================ -->
+  <section class="seccion seccion--rosa">
+    <div class="contenedor">
+      <div class="encabezado aparece">
+        <div>
+          <span class="kicker">Para cuándo</span>
+          <h2>¿Qué estás celebrando?</h2>
+        </div>
+        <p>Toca la ocasión y te llevamos al formulario con ese dato ya puesto.</p>
+      </div>
+      <div class="ocasiones aparece" id="ocasiones"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GALERÍA
+       ============================================================ -->
+  <section class="seccion" id="galeria">
+    <div class="contenedor">
+      <div class="encabezado aparece">
+        <div>
+          <span class="kicker">Galería</span>
+          <h2>Piezas que ya<br>están colgadas.</h2>
+        </div>
+        <p>Cada una se hizo para alguien en particular. La tuya no se va a parecer a ninguna de estas.</p>
+      </div>
+      <div class="galeria" id="galeriaLista"></div>
+      <p class="aviso-fotos" id="avisoFotos">Nota interna: estas imágenes son provisionales, recortadas de un video de Instagram. Reemplázalas por fotos originales en <code>assets/galeria/</code>.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PEDIDO
+       ============================================================ -->
+  <section class="seccion seccion--hueso" id="pedido">
+    <div class="contenedor pedido">
+
+      <div class="pedido__aparte aparece">
+        <span class="kicker">Tu pieza</span>
+        <h2>Cuéntanos qué<br>tienes en mente.</h2>
+        <p>Llena lo que sepas —lo demás lo resolvemos en el chat—. Al terminar se arma un mensaje ordenado que puedes revisar antes de enviarlo por WhatsApp.</p>
+        <ul class="pedido__pasos">
+          <li>Enviar este formulario no aparta la fecha ni confirma precio: es una solicitud de cotización.</li>
+          <li>Las fotos de referencia se mandan después, directo en el chat de WhatsApp.</li>
+          <li>Cada solicitud lleva un folio para que no se pierda entre los mensajes.</li>
+        </ul>
+      </div>
+
+      <form class="forma aparece" id="forma" novalidate>
+        <div class="campo">
+          <label for="nombre">Tu nombre *</label>
+          <input type="text" id="nombre" name="nombre" maxlength="60" autocomplete="name" required>
+        </div>
+
+        <div class="campo">
+          <label for="pieza">¿Qué pieza quieres? *</label>
+          <select id="pieza" name="pieza" required>
+            <option value="">Elige una opción</option>
+            <option value="lego">Cuadro con figuras LEGO</option>
+            <option value="piedras">Cuadro de arte en piedras</option>
+            <option value="cajas">Caja de regalo personalizada</option>
+            <option value="servilletas">Servilletas personalizadas</option>
+            <option value="etiquetas">Etiquetas personalizadas</option>
+            <option value="empresarial">Regalo empresarial</option>
+            <option value="no-se">Todavía no sé, ayúdenme a elegir</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="ocasion">¿Para qué ocasión?</label>
+          <input type="text" id="ocasion" name="ocasion" maxlength="60" list="lista-ocasiones" placeholder="Aniversario, graduación…">
+          <datalist id="lista-ocasiones"></datalist>
+        </div>
+
+        <div class="campo campo--oculto" id="campoFiguras">
+          <label for="figuras">¿Cuántas personas?</label>
+          <input type="number" id="figuras" name="figuras" min="1" max="60" step="1" inputmode="numeric">
+          <span class="ayuda">Cuántas figuras van en el cuadro.</span>
+        </div>
+        <div class="campo campo--oculto" id="campoCantidad">
+          <label for="cantidad">¿Cuántas piezas?</label>
+          <input type="number" id="cantidad" name="cantidad" min="1" max="2000" step="1" inputmode="numeric">
+          <span class="ayuda">El total que necesitas.</span>
+        </div>
+
+        <div class="campo campo--ancho">
+          <label for="texto">¿Qué debe decir?</label>
+          <input type="text" id="texto" name="texto" maxlength="120" placeholder="Nombres, fecha o la frase que quieres">
+          <span class="ayuda">Escríbelo tal cual quieres que aparezca.</span>
+        </div>
+
+        <div class="campo">
+          <span class="leyenda" id="lbl-entrega">¿Cómo la recibes? *</span>
+          <div class="opciones" role="radiogroup" aria-labelledby="lbl-entrega">
+            <label class="opcion"><input type="radio" name="entrega" value="local" checked><span>Recojo en Puebla</span></label>
+            <label class="opcion"><input type="radio" name="entrega" value="foraneo"><span>Envío a mi ciudad</span></label>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="fecha">¿Para cuándo la necesitas?</label>
+          <input type="date" id="fecha" name="fecha">
+          <span class="ayuda">Si es un regalo con fecha fija, esta es la parte más importante.</span>
+        </div>
+
+        <div class="campo campo--ancho campo--oculto" id="campoCiudad">
+          <label for="ciudad">¿A qué ciudad?</label>
+          <input type="text" id="ciudad" name="ciudad" maxlength="60" placeholder="Ciudad y estado">
+        </div>
+
+        <p class="semaforo" id="semaforo" role="status" aria-live="polite"></p>
+
+        <div class="campo campo--ancho">
+          <label for="detalles">Cuéntanos más</label>
+          <textarea id="detalles" name="detalles" maxlength="500" placeholder="Cómo son las personas, colores, tamaño que imaginas, presupuesto aproximado…"></textarea>
+          <p class="contador" id="contador">0 / 500</p>
+        </div>
+
+        <div class="campo campo--ancho resumen">
+          <label for="resumen">Esto es lo que se va a enviar</label>
+          <textarea id="resumen" name="resumen" readonly aria-describedby="ayudaResumen"></textarea>
+          <span class="ayuda" id="ayudaResumen">Se actualiza solo. Podrás editarlo en WhatsApp antes de mandarlo.</span>
+        </div>
+
+        <div class="forma__acciones">
+          <a class="btn btn--principal" id="enviar" href="#" rel="noopener">Enviar por WhatsApp</a>
+          <button type="button" class="btn btn--linea" id="copiar">Copiar mensaje</button>
+        </div>
+        <p class="copiado" id="copiado" role="status" aria-live="polite"></p>
+
+        <p class="nota-legal">Al enviar, tus datos viajan dentro del mensaje de WhatsApp y solo los recibe Entre Líneas. No se guardan en esta página ni se mandan a ningún otro lado. Si tu navegador bloquea la ventana, usa <strong>Copiar mensaje</strong> y pégalo en el chat.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PREGUNTAS
+       ============================================================ -->
+  <section class="seccion" id="preguntas">
+    <div class="contenedor">
+      <div class="encabezado aparece">
+        <div>
+          <span class="kicker">Preguntas</span>
+          <h2>Lo que siempre<br>nos preguntan.</h2>
+        </div>
+        <p>Y si falta algo, se pregunta por WhatsApp: contestamos ahí mismo.</p>
+      </div>
+
+      <div class="preguntas aparece">
+        <details class="pregunta">
+          <summary>¿Cuánto cuesta?</summary>
+          <div class="pregunta__cuerpo"><p>Depende del tamaño, del número de figuras y de qué tan detallado sea el fondo. Cuéntanos tu idea y te pasamos el precio exacto sin ningún compromiso.</p></div>
+        </details>
+        <details class="pregunta">
+          <summary>¿Cuánto tardan en hacerla?</summary>
+          <div class="pregunta__cuerpo"><p>Varía según la pieza y la carga de trabajo de esa semana. La fecha real te la confirmamos al cotizar; por eso te pedimos en el formulario para cuándo la necesitas.</p></div>
+        </details>
+        <details class="pregunta">
+          <summary>¿Hacen envíos fuera de Puebla?</summary>
+          <div class="pregunta__cuerpo"><p>Sí, a todo México por paquetería. Considera que el traslado se suma al tiempo de elaboración, así que los pedidos foráneos conviene pedirlos con más días de anticipación.</p></div>
+        </details>
+        <details class="pregunta">
+          <summary>¿Cómo mando fotos de referencia?</summary>
+          <div class="pregunta__cuerpo"><p>Directo en el chat de WhatsApp, después de enviar tu solicitud. Sirven mucho las fotos de cuerpo completo y de la cara de cada persona, y cualquier imagen que te haya gustado.</p></div>
+        </details>
+        <details class="pregunta">
+          <summary>¿Se parecen de verdad a las personas?</summary>
+          <div class="pregunta__cuerpo"><p>Esa es la gracia. Elegimos el pelo, el tono de piel y la ropa de cada figura a partir de tus fotos, y te mandamos el diseño para que lo apruebes antes de armarlo.</p></div>
+        </details>
+        <details class="pregunta">
+          <summary>¿Puedo pedir varias piezas iguales?</summary>
+          <div class="pregunta__cuerpo"><p>Sí. Para eventos y regalos de empresa trabajamos por volumen: dinos cuántas necesitas y para cuándo.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================================
+     PIE
+     ============================================================ -->
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie__rejilla">
+      <div class="pie__marca">
+        <span class="marca__texto">Entre Líneas<small>Puebla, México</small></span>
+        <p>Cuadros y regalos personalizados, armados a mano por Gaby y Marcela.</p>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <ul>
+          <li><a id="pieWa" href="#" rel="noopener">WhatsApp 222 108 2115</a></li>
+          <li><a href="https://instagram.com/entrelineas.myg" target="_blank" rel="noopener">Instagram @entrelineas.myg</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Piezas</h3>
+        <ul>
+          <li><a href="#piezas">Cuadros LEGO</a></li>
+          <li><a href="#piezas">Arte en piedras</a></li>
+          <li><a href="#piezas">Cajas de regalo</a></li>
+          <li><a href="#piezas">Servilletas y etiquetas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Pedidos</h3>
+        <ul>
+          <li><a href="#pedido">Cotizar mi pieza</a></li>
+          <li><a href="#proceso">Cómo se hace</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie__base">
+      <span>&copy; <span id="anio"></span> Entre Líneas. Todas las piezas son hechas a mano.</span>
+      <span>Puebla, México</span>
+    </div>
+  </div>
+</footer>
+
+<a class="flotante" id="flotante" href="#" rel="noopener" aria-label="Escribir por WhatsApp a Entre Líneas">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2A10 10 0 0 0 3.5 17.3L2 22l4.8-1.5A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-2.9.9.9-2.8-.2-.3a8.2 8.2 0 1 1 6.9 3.6z"/></svg>
+  <span>Escríbenos</span>
+</a>
+
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <button class="visor__cerrar" id="visorCerrar" aria-label="Cerrar imagen">&times;</button>
+  <button class="visor__nav visor__nav--prev" id="visorPrev" aria-label="Imagen anterior">&#8249;</button>
+  <button class="visor__nav visor__nav--next" id="visorNext" aria-label="Imagen siguiente">&#8250;</button>
+  <div>
+    <img id="visorImg" src="" alt="">
+    <p class="visor__pie" id="visorPie"></p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CONFIGURACIÓN — lo único que hay que tocar para reutilizar
+   ============================================================ */
+const CONFIG = {
+  whatsapp: '522221082115',            // 52 + lada + número, sin espacios
+  instagram: 'entrelineas.myg',
+  saludo: 'Hola Entre Líneas, vi su página y me interesa una pieza.',
+  // Margen recomendado en DÍAS HÁBILES antes de la fecha del evento.
+  // PROVISIONAL: son supuestos, no reglas confirmadas por el negocio.
+  // El envío foráneo asume 2 días hábiles de paquetería + colchón.
+  margen: { local: { comodo: 4, ajustado: 2 }, foraneo: { comodo: 6, ajustado: 3 } }
+};
+
+/* w y h son las medidas reales del archivo. Van al HTML para que el
+   navegador reserve el espacio y la galería no brinque al cargar. */
+const GALERIA = [
+  { archivo:'03-lego-pareja.jpg',      w:540, h:700, pie:'Aniversario · figuras LEGO', alt:'Dos figuras de LEGO que representan a una pareja, con sus nombres escritos a mano debajo.' },
+  { archivo:'05-piedras-cable.jpg',    w:486, h:530, pie:'Arte en piedras · pajaritos', alt:'Cuadro con marco negro y pajaritos hechos de piedras acomodados sobre líneas que simulan cables.' },
+  { archivo:'02-lego-empresarial.jpg', w:476, h:530, pie:'Regalo empresarial', alt:'Cuadro personalizado para una empresa: figura de LEGO con sombrero, tractor y hojas, bajo un logotipo impreso.' },
+  { archivo:'04-piedras-pajaritos.jpg',w:540, h:380, pie:'Arte en piedras · pareja de cuadros', alt:'Dos cuadros de marco verde oscuro con pajaritos de piedra sobre ramas y frases escritas a mano.' },
+  { archivo:'01-lego-futbol.jpg',      w:480, h:330, pie:'Afición y equipos', alt:'Cuadro con marco blanco y tres figuras de LEGO futbolistas frente a una imagen impresa.' },
+  { archivo:'06-caja-personalizada.jpg',w:540, h:734, pie:'Cajas de regalo', alt:'Caja de regalo blanca abierta, impresa por dentro con la leyenda Feliz Día del Padre.' }
+];
+
+const OCASIONES = ['Aniversario','Cumpleaños','Boda','Graduación','Día de las madres','Día del padre','Bautizo','San Valentín','Navidad','Regalo de empresa','Despedida','Solo porque sí'];
+
+const CINTA = ['Cuadros con figuras LEGO','Arte en piedras','Cajas de regalo','Servilletas','Etiquetas','Regalo empresarial','Hecho a mano en Puebla'];
+
+/* Campos que se muestran según la pieza elegida */
+const CAMPOS_POR_PIEZA = {
+  lego:        { figuras:true,  cantidad:false },
+  piedras:     { figuras:true,  cantidad:false },
+  empresarial: { figuras:true,  cantidad:true  },
+  cajas:       { figuras:false, cantidad:true  },
+  servilletas: { figuras:false, cantidad:true  },
+  etiquetas:   { figuras:false, cantidad:true  },
+  'no-se':     { figuras:false, cantidad:false }
+};
+
+const ETIQUETA_PIEZA = {
+  lego:'Cuadro con figuras LEGO', piedras:'Cuadro de arte en piedras',
+  cajas:'Caja de regalo personalizada', servilletas:'Servilletas personalizadas',
+  etiquetas:'Etiquetas personalizadas', empresarial:'Regalo empresarial',
+  'no-se':'Todavía no lo decide'
+};
+
+const $  = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+
+document.body.classList.remove('no-js');
+
+/* ============================================================
+   ENLACES DE WHATSAPP
+   ============================================================ */
+const waUrl = texto => 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(texto);
+$('#flotante').href = waUrl(CONFIG.saludo);
+$('#pieWa').href    = waUrl(CONFIG.saludo);
+$('#anio').textContent = new Date().getFullYear();
+
+/* ============================================================
+   NAV
+   ============================================================ */
+const nav = $('#nav'), toggle = $('#toggle');
+toggle.addEventListener('click', () => {
+  const abierta = nav.classList.toggle('abierta');
+  toggle.setAttribute('aria-expanded', String(abierta));
+  toggle.setAttribute('aria-label', abierta ? 'Cerrar menú' : 'Abrir menú');
+  /* El menú está antes que el botón en el DOM: hay que llevar el foco a mano.
+     Va en el siguiente cuadro porque en este instante el menú todavía está
+     en visibility:hidden y focus() sobre algo oculto no hace nada. */
+  if (abierta) requestAnimationFrame(() => { const p = $('#menu a'); if (p) p.focus(); });
+});
+$$('#menu a').forEach(a => a.addEventListener('click', () => {
+  if (!nav.classList.contains('abierta')) return;
+  nav.classList.remove('abierta');
+  toggle.setAttribute('aria-expanded','false');
+  toggle.setAttribute('aria-label','Abrir menú');
+  /* El enlace que se acaba de tocar queda oculto: si el foco se queda ahí,
+     el teclado se pierde. Se regresa al botón, ya con el menú cerrado. */
+  requestAnimationFrame(() => toggle.focus());
+}));
+addEventListener('scroll', () => nav.classList.toggle('compacta', scrollY > 20), { passive:true });
+
+/* ============================================================
+   CINTA, OCASIONES Y GALERÍA
+   ============================================================ */
+const grupo = CINTA.map(t => '<span>' + t + '</span><i></i>').join('');
+$('#cinta').innerHTML = '<div class="cinta__grupo">' + grupo + '</div><div class="cinta__grupo">' + grupo + '</div>';
+
+$('#ocasiones').innerHTML = OCASIONES
+  .map(o => '<button type="button" class="ocasion" data-ocasion="' + o + '">' + o + '</button>').join('');
+$('#lista-ocasiones').innerHTML = OCASIONES.map(o => '<option value="' + o + '"></option>').join('');
+
+$('#galeriaLista').innerHTML = GALERIA.map((g,i) =>
+  '<button type="button" class="galeria__item" data-i="' + i + '">' +
+    '<img src="assets/galeria/' + g.archivo + '" alt="' + g.alt + '" width="' + g.w + '" height="' + g.h + '" loading="lazy" decoding="async">' +
+    '<span class="galeria__pie">' + g.pie + '</span>' +
+  '</button>'
+).join('');
+
+/* ============================================================
+   VISOR DE IMAGEN
+   ============================================================ */
+const visor = $('#visor'), visorImg = $('#visorImg'), visorPie = $('#visorPie');
+let indiceVisor = 0, ultimoFoco = null;
+
+/* Cambia la imagen sin tocar el foco: al navegar con las flechas el foco
+   debe quedarse donde está, no saltar al botón de cerrar. */
+function mostrarEnVisor(i){
+  indiceVisor = (i + GALERIA.length) % GALERIA.length;
+  const g = GALERIA[indiceVisor];
+  visorImg.src = 'assets/galeria/' + g.archivo;
+  visorImg.alt = g.alt;
+  visorPie.textContent = g.pie;
+}
+function abrirVisor(i){
+  mostrarEnVisor(i);
+  visor.setAttribute('open','');
+  document.body.style.overflow = 'hidden';
+  $('#visorCerrar').focus();
+}
+function cerrarVisor(){
+  visor.removeAttribute('open');
+  document.body.style.overflow = '';
+  if (ultimoFoco) ultimoFoco.focus();
+}
+$('#galeriaLista').addEventListener('click', e => {
+  const b = e.target.closest('.galeria__item');
+  if (!b) return;
+  ultimoFoco = b;
+  abrirVisor(Number(b.dataset.i));
+});
+$('#visorCerrar').addEventListener('click', cerrarVisor);
+$('#visorPrev').addEventListener('click', () => mostrarEnVisor(indiceVisor - 1));
+$('#visorNext').addEventListener('click', () => mostrarEnVisor(indiceVisor + 1));
+visor.addEventListener('click', e => { if (e.target === visor) cerrarVisor(); });
+
+addEventListener('keydown', e => {
+  if (!visor.hasAttribute('open')) return;
+  if (e.key === 'Escape')     { cerrarVisor(); return; }
+  if (e.key === 'ArrowLeft')  { mostrarEnVisor(indiceVisor - 1); return; }
+  if (e.key === 'ArrowRight') { mostrarEnVisor(indiceVisor + 1); return; }
+
+  /* Trampa de foco: con aria-modal el Tab no debe salirse del visor */
+  if (e.key === 'Tab'){
+    const focos = [$('#visorCerrar'), $('#visorPrev'), $('#visorNext')];
+    const i = focos.indexOf(document.activeElement);
+    e.preventDefault();
+    const paso = e.shiftKey ? -1 : 1;
+    focos[(( i < 0 ? 0 : i + paso) + focos.length) % focos.length].focus();
+  }
+});
+
+/* ============================================================
+   FECHAS
+   Se trabaja con fecha civil (año, mes, día) para que el input
+   date no se recorra un día por zona horaria.
+   ============================================================ */
+function hoyCivil(){
+  const d = new Date();
+  return { a:d.getFullYear(), m:d.getMonth()+1, d:d.getDate() };
+}
+/* Devuelve null si el texto no es una fecha real: en navegadores donde
+   type="date" degrada a caja de texto, "2026-02-31" pasaría el formato. */
+function leerCivil(valor){
+  const p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(valor || '');
+  if (!p) return null;
+  const c = { a:+p[1], m:+p[2], d:+p[3] };
+  const t = new Date(Date.UTC(c.a, c.m - 1, c.d));
+  const existe = t.getUTCFullYear() === c.a && t.getUTCMonth() + 1 === c.m && t.getUTCDate() === c.d;
+  return existe ? c : null;
+}
+/* Date en UTC: evita el corrimiento por huso horario al contar días. */
+function aUTC(c){ return Date.UTC(c.a, c.m - 1, c.d); }
+function diasNaturales(desde, hasta){ return Math.round((aUTC(hasta) - aUTC(desde)) / 86400000); }
+
+/* Días hábiles (lunes a viernes) entre dos fechas, sin contar el día de hoy.
+   No contempla días festivos: es una estimación, y así se comunica.
+   Las semanas completas se resuelven de golpe (5 hábiles cada una) para que
+   una fecha muy lejana no cueste un ciclo de miles de vueltas. */
+function diasHabiles(desde, hasta){
+  const total = diasNaturales(desde, hasta);
+  if (total <= 0) return 0;
+  const inicio = new Date(aUTC(desde)).getUTCDay();
+  const semanas = Math.floor(total / 7);
+  let habiles = semanas * 5;
+  for (let i = semanas * 7 + 1; i <= total; i++){
+    const dia = (inicio + i) % 7;
+    if (dia !== 0 && dia !== 6) habiles++;
+  }
+  return habiles;
+}
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const enDias    = n => n === 1 ? '1 día'       : n + ' días';
+const enHabiles = n => n === 1 ? '1 día hábil' : n + ' días hábiles';
+function fechaLarga(c){ return c.d + ' de ' + MESES[c.m - 1] + ' de ' + c.a; }
+
+/* El input se acota entre hoy y dos años adelante. Se guarda el tope
+   porque el atributo max no basta: el enlace de envío se lo salta. */
+const comoISO = c => c.a + '-' + String(c.m).padStart(2,'0') + '-' + String(c.d).padStart(2,'0');
+const TOPE = (function(){
+  const h = hoyCivil();
+  /* Si hoy es 29 de febrero, dentro de dos años ese día no existe: se recorre. */
+  const dos = leerCivil(comoISO({ a:h.a + 2, m:h.m, d:h.d })) || { a:h.a + 2, m:3, d:1 };
+  $('#fecha').min = comoISO(h);
+  $('#fecha').max = comoISO(dos);
+  return dos;
+})();
+
+/* Preferencia del sistema: quien pidió menos movimiento no debe recibir
+   desplazamientos animados. */
+const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
+const irA = sel => document.querySelector(sel)
+  .scrollIntoView({ behavior: sinMovimiento.matches ? 'auto' : 'smooth' });
+
+/* ============================================================
+   FORMULARIO
+   ============================================================ */
+const forma = $('#forma'), resumen = $('#resumen'), semaforo = $('#semaforo');
+const enviar = $('#enviar'), copiar = $('#copiar'), copiado = $('#copiado');
+let estadoFecha = null;   // última evaluación del campo de fecha
+
+/* Folio: se genera una vez por visita para que la solicitud sea rastreable */
+const FOLIO = (function(){
+  const h = hoyCivil();
+  const dia = String(h.a).slice(2) + String(h.m).padStart(2,'0') + String(h.d).padStart(2,'0');
+  const letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let cola = '';
+  for (let i = 0; i < 4; i++) cola += letras[Math.floor(Math.random() * letras.length)];
+  return 'EL-' + dia + '-' + cola;
+})();
+
+const limpio = v => String(v || '').replace(/\s+/g, ' ').trim();
+/* Para el bloque de datos: sin saltos de línea ni corchetes, que son los delimitadores */
+const limpioClave = v => limpio(v).replace(/[\[\]\r\n]/g, '');
+
+function entregaElegida(){
+  const r = forma.querySelector('input[name="entrega"]:checked');
+  return r ? r.value : 'local';
+}
+
+/* --- Campos condicionales por tipo de pieza --- */
+function ajustarCampos(){
+  const pieza = $('#pieza').value;
+  const reglas = CAMPOS_POR_PIEZA[pieza] || { figuras:false, cantidad:false };
+  $('#campoFiguras').classList.toggle('campo--oculto', !reglas.figuras);
+  $('#campoCantidad').classList.toggle('campo--oculto', !reglas.cantidad);
+  if (!reglas.figuras)  $('#figuras').value  = '';
+  if (!reglas.cantidad) $('#cantidad').value = '';
+
+  const foraneo = entregaElegida() === 'foraneo';
+  $('#campoCiudad').classList.toggle('campo--oculto', !foraneo);
+  if (!foraneo) $('#ciudad').value = '';
+}
+
+/* --- Semáforo de fecha --- */
+/* Pinta el semáforo solo si el mensaje cambió: es una región role="status"
+   y reescribirla en cada tecla haría que el lector de pantalla repita. */
+function pintarSemaforo(estado, html){
+  if (!estado){
+    if (semaforo.hasAttribute('data-estado')){ semaforo.removeAttribute('data-estado'); semaforo.textContent = ''; }
+    return;
+  }
+  if (semaforo.dataset.estado === estado && semaforo.innerHTML === html) return;
+  semaforo.dataset.estado = estado;
+  semaforo.innerHTML = html;
+}
+
+function evaluarFecha(){
+  const crudo = ($('#fecha').value || '').trim();
+  const civil = leerCivil(crudo);
+
+  if (!civil){
+    if (!crudo){ pintarSemaforo(null); return null; }
+    pintarSemaforo('invalido', '<strong>Esa fecha no existe.</strong> Revísala, por favor.');
+    return { civil:null, naturales:0, habiles:0, estado:'invalida' };
+  }
+
+  const hoy = hoyCivil();
+  const naturales = diasNaturales(hoy, civil);
+
+  if (naturales < 0){
+    pintarSemaforo('invalido', '<strong>Esa fecha ya pasó.</strong> Elige una fecha de hoy en adelante.');
+    return { civil, naturales, habiles:0, estado:'invalida' };
+  }
+
+  if (diasNaturales(civil, TOPE) < 0){
+    pintarSemaforo('invalido', '<strong>Esa fecha está demasiado lejos.</strong> Elige una dentro de los próximos dos años.');
+    return { civil, naturales, habiles:0, estado:'invalida' };
+  }
+
+  const habiles = diasHabiles(hoy, civil);
+  const foraneo = entregaElegida() === 'foraneo';
+  const m = foraneo ? CONFIG.margen.foraneo : CONFIG.margen.local;
+  const cola = foraneo ? ' El envío foráneo suma alrededor de dos días hábiles de paquetería.' : '';
+  const cierre = ' La fecha definitiva te la confirma Entre Líneas al cotizar.';
+
+  let estado;
+  if (habiles >= m.comodo){
+    estado = 'comoda';
+    pintarSemaforo('ok', '<strong>Vas con tiempo:</strong> ' +
+      (naturales === 1 ? 'falta ' : 'faltan ') + enDias(naturales) +
+      ' (' + enHabiles(habiles) + ').' + cola + cierre);
+  } else if (habiles >= m.ajustado){
+    estado = 'ajustada';
+    pintarSemaforo('ajustado', '<strong>Fecha ajustada:</strong> ' +
+      (habiles === 1 ? 'queda ' : 'quedan ') + enHabiles(habiles) + '.' + cola +
+      ' Puedes mandar la solicitud, pero conviene avisar que es urgente.' + cierre);
+  } else {
+    estado = 'urgente';
+    pintarSemaforo('ajustado', '<strong>Es muy justo:</strong> ' +
+      (habiles === 0 ? 'no queda ningún día hábil de por medio'
+                     : (habiles === 1 ? 'queda ' : 'quedan ') + enHabiles(habiles)) +
+      '.' + cola + ' Mándala igual y lo revisamos de inmediato en el chat.' + cierre);
+  }
+  return { civil, naturales, habiles, estado };
+}
+
+/* --- Armado del mensaje --- */
+function armarMensaje(){
+  const pieza  = $('#pieza').value;
+  const f      = evaluarFecha();
+  estadoFecha  = f;
+  const foraneo = entregaElegida() === 'foraneo';
+
+  const legible = ['*SOLICITUD DE PEDIDO — Entre Líneas*', 'Folio: ' + FOLIO, ''];
+  const datos   = ['id=' + FOLIO];
+
+  const nombre = limpio($('#nombre').value);
+  if (nombre) legible.push('Nombre: ' + nombre);
+
+  if (pieza){
+    legible.push('Pieza: ' + ETIQUETA_PIEZA[pieza]);
+    datos.push('pieza=' + pieza);
+  }
+
+  const ocasion = limpio($('#ocasion').value);
+  if (ocasion){ legible.push('Ocasión: ' + ocasion); datos.push('ocasion=' + limpioClave(ocasion)); }
+
+  const figuras = limpio($('#figuras').value);
+  if (figuras && !$('#campoFiguras').classList.contains('campo--oculto')){
+    legible.push('Personas en la pieza: ' + figuras);
+    datos.push('figuras=' + limpioClave(figuras));
+  }
+
+  const cantidad = limpio($('#cantidad').value);
+  if (cantidad && !$('#campoCantidad').classList.contains('campo--oculto')){
+    legible.push('Cantidad: ' + cantidad);
+    datos.push('cantidad=' + limpioClave(cantidad));
+  }
+
+  const texto = limpio($('#texto').value);
+  if (texto) legible.push('Debe decir: "' + texto + '"');
+
+  const ciudad = limpio($('#ciudad').value);
+  if (foraneo){
+    legible.push('Entrega: envío a ' + (ciudad || '(ciudad por confirmar)'));
+    datos.push('entrega=foraneo');
+    if (ciudad) datos.push('ciudad=' + limpioClave(ciudad));
+  } else {
+    legible.push('Entrega: recojo en Puebla');
+    datos.push('entrega=local');
+  }
+
+  if (f && f.estado !== 'invalida'){
+    legible.push('Fecha en que la necesito: ' + fechaLarga(f.civil) +
+      ' (' + enDias(f.naturales) + ', ' + enHabiles(f.habiles) + ')');
+    datos.push('fecha=' + $('#fecha').value);
+    datos.push('margen_habiles=' + f.habiles);
+    datos.push('urgencia=' + f.estado);
+  }
+
+  const detalles = limpio($('#detalles').value);
+  if (detalles) legible.push('', 'Detalles: ' + detalles);
+
+  legible.push('', 'Les mando fotos de referencia por aquí.');
+
+  /* Bloque para la app de pedidos. Va al final y con delimitadores
+     para que se pueda leer aunque el cliente edite el texto de arriba. */
+  legible.push('', '[EL:v1]', datos.join('\n'), '[/EL]');
+
+  return legible.join('\n');
+}
+
+function refrescar(){
+  ajustarCampos();
+  resumen.value = armarMensaje();
+  enviar.href = waUrl(resumen.value);
+  copiado.textContent = '';
+  copiado.classList.remove('error');
+}
+
+/* --- Validación antes de abrir WhatsApp ---
+   Devuelve el campo que hay que corregir, o null si todo está bien. */
+function revisar(){
+  if (!limpio($('#nombre').value)) return { campo:$('#nombre'), aviso:'Falta tu nombre.' };
+  if (!$('#pieza').value)          return { campo:$('#pieza'),  aviso:'Dinos qué pieza quieres.' };
+  if (estadoFecha && estadoFecha.estado === 'invalida'){
+    return { campo:$('#fecha'), aviso:'Revisa la fecha: no es válida.' };
+  }
+  /* Rangos de los campos numéricos, que el enlace se saltaría */
+  const numericos = [$('#figuras'), $('#cantidad')];
+  for (const c of numericos){
+    if (c.closest('.campo').classList.contains('campo--oculto')) continue;
+    if (c.value && !c.checkValidity()) return { campo:c, aviso:'Revisa la cantidad: ' + c.validationMessage };
+  }
+  return null;
+}
+
+/* No se usa window.open: el enlace real evita los bloqueadores de ventanas
+   emergentes. Solo se cancela la navegación si algo está mal. El mensaje se
+   vuelve a armar aquí porque el autocompletado del navegador puede cambiar
+   valores sin disparar 'input'. */
+enviar.addEventListener('click', e => {
+  refrescar();
+  const problema = revisar();
+  if (problema){
+    e.preventDefault();
+    alert('Antes de enviar: ' + problema.aviso);
+    problema.campo.focus();
+    return;
+  }
+  enviar.href = waUrl(resumen.value);
+});
+
+/* Al volver con el botón "atrás", el navegador restaura los campos
+   sin avisar: se rearma el mensaje para que no quede uno viejo. */
+addEventListener('pageshow', () => refrescar());
+
+copiar.addEventListener('click', async () => {
+  refrescar();
+  let exito = false;
+  try{
+    await navigator.clipboard.writeText(resumen.value);
+    exito = true;
+  }catch(err){
+    /* Safari en HTTP y navegadores viejos no tienen la API del portapapeles */
+    resumen.removeAttribute('readonly');
+    resumen.focus();
+    resumen.setSelectionRange(0, resumen.value.length);
+    try{ exito = document.execCommand('copy'); }catch(e2){ exito = false; }
+    resumen.setAttribute('readonly','');
+  }
+  copiado.textContent = exito
+    ? 'Mensaje copiado. Pégalo en WhatsApp.'
+    : 'No se pudo copiar solo. El texto ya está seleccionado: cópialo a mano.';
+  copiado.classList.toggle('error', !exito);
+});
+
+forma.addEventListener('input', refrescar);
+forma.addEventListener('change', refrescar);
+forma.addEventListener('submit', e => e.preventDefault());
+
+$('#detalles').addEventListener('input', e => {
+  const n = e.target.value.length;
+  const c = $('#contador');
+  c.textContent = n >= 500 ? '500 / 500 · llegaste al límite' : n + ' / 500';
+  c.classList.toggle('lleno', n >= 500);
+});
+
+/* Atajos: las tarjetas del catálogo y las ocasiones llenan el formulario */
+$$('.pieza__pedir').forEach(b => b.addEventListener('click', () => {
+  $('#pieza').value = b.dataset.pieza;
+  refrescar();
+  irA('#pedido');
+  setTimeout(() => $('#nombre').focus(), 500);
+}));
+
+$('#ocasiones').addEventListener('click', e => {
+  const b = e.target.closest('.ocasion');
+  if (!b) return;
+  $('#ocasion').value = b.dataset.ocasion;
+  refrescar();
+  irA('#pedido');
+});
+
+refrescar();
+
+/* ============================================================
+   APARICIÓN AL HACER SCROLL
+   ============================================================ */
+if ('IntersectionObserver' in window){
+  const obs = new IntersectionObserver((entradas, o) => {
+    entradas.forEach(en => {
+      if (en.isIntersecting){ en.target.classList.add('visible'); o.unobserve(en.target); }
+    });
+  }, { threshold:.1, rootMargin:'0px 0px -40px' });
+  $$('.aparece').forEach((el,i) => { el.style.transitionDelay = (i % 3) * 70 + 'ms'; obs.observe(el); });
+} else {
+  $$('.aparece').forEach(el => el.classList.add('visible'));
+}
+</script>
+</body>
+</html>
