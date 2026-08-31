@@ -235,15 +235,24 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
   .hero__marcos{grid-template-columns:1.12fr .88fr;align-items:center;gap:1.2rem}
 }
 .marco{position:relative;padding:clamp(.7rem,.45rem + 1.1vw,1.25rem);background:var(--blanco);box-shadow:var(--sombra);border:1px solid var(--arena);margin:0;border-radius:var(--radio-lg)}
-.marco::after{content:"";position:absolute;inset:clamp(.35rem,.22rem + .55vw,.62rem);border:1px solid var(--rosa-claro);border-radius:calc(var(--radio-lg) - 6px);pointer-events:none}
-.marco img{aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:calc(var(--radio-lg) - 10px)}
+/* El filete rosa rodea SOLO la foto. Antes colgaba del marco entero y, al bajar
+   el pie a su lugar, habría cruzado la etiqueta por en medio. */
+.marco__foto{position:relative}
+.marco__foto::after{content:"";position:absolute;inset:calc(-1 * clamp(.35rem,.22rem + .55vw,.62rem));border:1px solid var(--rosa-claro);border-radius:calc(var(--radio-lg) - 6px);pointer-events:none}
+.marco img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:calc(var(--radio-lg) - 10px)}
 .marco--menor{display:none}
 @media (min-width:620px){ .marco--menor{display:block;transform:translateY(1.6rem)} }
+/* La etiqueta va DENTRO del marco, debajo de la foto. Antes iba flotando con
+   position:absolute y bottom negativo: se encimaba sobre el borde del marco y,
+   con un texto largo, sobre el marco de al lado. Aquí no puede chocar con nada,
+   y además el pie lo escribe Gaby desde el editor: tiene que aguantar un texto
+   más largo que "Arte en piedras" sin romper la portada. Por eso no hay
+   white-space:nowrap — si no cabe, baja de renglón. */
 .marco__pie{
-  position:absolute;bottom:-.8rem;left:50%;transform:translateX(-50%);
+  width:fit-content;max-width:100%;margin:clamp(.7rem,.55rem + .5vw,1rem) auto 0;
   background:var(--rosa-fuerte);color:#fff;font-size:.78rem;letter-spacing:.01em;
-  padding:.42rem 1.05rem;white-space:nowrap;border-radius:var(--pastilla);
-  box-shadow:0 10px 20px -14px rgba(169,108,98,.9);
+  padding:.42rem 1.05rem;border-radius:var(--pastilla);text-align:center;
+  text-wrap:balance;box-shadow:0 10px 20px -14px rgba(169,108,98,.9);
 }
 
 /* ============================================================
@@ -537,28 +546,32 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
   <section class="hero">
     <div class="contenedor hero__rejilla">
       <div>
-        <span class="kicker">Hecho a mano en Puebla</span>
-        <h1>Regalos que dicen lo que <em>no cabe</em> en una tarjeta.</h1>
-        <p class="hero__texto">Convertimos a tu familia, a tu pareja o a tu equipo en una pieza para colgar: figuras, piedras del río y papel, armados uno por uno.</p>
+        <span class="kicker" data-ed="hero.kicker">Hecho a mano en Puebla</span>
+        <h1 data-ed="hero.titulo">Regalos que dicen lo que <em>no cabe</em> en una tarjeta.</h1>
+        <p class="hero__texto" data-ed="hero.texto">Convertimos a tu familia, a tu pareja o a tu equipo en una pieza para colgar: figuras, piedras del río y papel, armados uno por uno.</p>
         <div class="hero__botones">
-          <a class="btn btn--principal" href="#pedido">Cuéntanos tu idea</a>
-          <a class="btn btn--linea" href="#piezas">Ver qué hacemos</a>
+          <a class="btn btn--principal" href="#pedido" data-ed="hero.btn1">Cuéntanos tu idea</a>
+          <a class="btn btn--linea" href="#piezas" data-ed="hero.btn2">Ver qué hacemos</a>
         </div>
         <div class="hero__datos">
-          <div class="dato"><strong>Pieza única</strong><span>Ninguna se repite</span></div>
-          <div class="dato"><strong>Todo México</strong><span>Envíos por paquetería</span></div>
-          <div class="dato"><strong>Sin costo</strong><span>Cotizamos tu idea</span></div>
+          <div class="dato"><strong data-ed="hero.dato1t">Pieza única</strong><span data-ed="hero.dato1d">Ninguna se repite</span></div>
+          <div class="dato"><strong data-ed="hero.dato2t">Todo México</strong><span data-ed="hero.dato2d">Envíos por paquetería</span></div>
+          <div class="dato"><strong data-ed="hero.dato3t">Sin costo</strong><span data-ed="hero.dato3d">Cotizamos tu idea</span></div>
         </div>
       </div>
 
       <div class="hero__marcos">
         <figure class="marco">
-          <img src="assets/galeria/03-lego-pareja.jpg" alt="Cuadro personalizado con dos figuras de LEGO que representan a una pareja, con sus nombres escritos a mano.">
-          <figcaption class="marco__pie">Aniversario · Isa &amp; Santi</figcaption>
+          <div class="marco__foto">
+            <img src="assets/galeria/03-lego-pareja.jpg" alt="Cuadro personalizado con dos figuras de LEGO que representan a una pareja, con sus nombres escritos a mano." data-ed-img="hero.foto1">
+          </div>
+          <figcaption class="marco__pie" data-ed="hero.pie1">Aniversario · Isa &amp; Santi</figcaption>
         </figure>
         <figure class="marco marco--menor">
-          <img src="assets/galeria/05-piedras-cable.jpg" alt="Cuadro de marco negro con pajaritos hechos de piedras sobre líneas que simulan cables de luz.">
-          <figcaption class="marco__pie">Arte en piedras</figcaption>
+          <div class="marco__foto">
+            <img src="assets/galeria/05-piedras-cable.jpg" alt="Cuadro de marco negro con pajaritos hechos de piedras sobre líneas que simulan cables de luz." data-ed-img="hero.foto2">
+          </div>
+          <figcaption class="marco__pie" data-ed="hero.pie2">Arte en piedras</figcaption>
         </figure>
       </div>
     </div>
@@ -578,21 +591,21 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
     <div class="contenedor">
       <div class="encabezado aparece">
         <div>
-          <span class="kicker">Qué hacemos</span>
-          <h2>Seis maneras de regalar<br>algo que nadie más tiene.</h2>
+          <span class="kicker" data-ed="piezas.kicker">Qué hacemos</span>
+          <h2 data-ed="piezas.titulo">Seis maneras de regalar<br>algo que nadie más tiene.</h2>
         </div>
-        <p>Todo se hace a la medida: tú nos dices quiénes son, qué ocasión es y qué frase quieres, y nosotras lo armamos. No hay dos piezas iguales porque no hay dos historias iguales.</p>
+        <p data-ed="piezas.intro">Todo se hace a la medida: tú nos dices quiénes son, qué ocasión es y qué frase quieres, y nosotras lo armamos. No hay dos piezas iguales porque no hay dos historias iguales.</p>
       </div>
 
       <div class="catalogo">
         <article class="pieza aparece">
           <div class="pieza__foto">
             <span class="pieza__num">01</span>
-            <img src="assets/galeria/03-lego-pareja.jpg" alt="Dos figuras de LEGO que representan a una pareja, con sus nombres escritos a mano." loading="lazy" decoding="async">
+            <img src="assets/galeria/03-lego-pareja.jpg" alt="Dos figuras de LEGO que representan a una pareja, con sus nombres escritos a mano." loading="lazy" decoding="async" data-ed-img="pieza1.foto">
           </div>
           <div class="pieza__cuerpo">
-            <h3>Cuadros con figuras LEGO</h3>
-            <p>Cada persona se convierte en una figura: su ropa, su pelo, lo que le gusta. Van montadas sobre un fondo diseñado para la ocasión, con nombres y fecha.</p>
+            <h3 data-ed="pieza1.titulo">Cuadros con figuras LEGO</h3>
+            <p data-ed="pieza1.texto">Cada persona se convierte en una figura: su ropa, su pelo, lo que le gusta. Van montadas sobre un fondo diseñado para la ocasión, con nombres y fecha.</p>
             <ul class="pieza__lista"><li>Parejas</li><li>Familias</li><li>Graduación</li><li>Mascotas</li></ul>
             <button class="pieza__pedir" data-pieza="lego">Pedir esta pieza</button>
           </div>
@@ -601,11 +614,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
         <article class="pieza aparece">
           <div class="pieza__foto">
             <span class="pieza__num">02</span>
-            <img src="assets/galeria/04-piedras-pajaritos.jpg" alt="Dos cuadros de marco verde oscuro con pajaritos de piedra sobre ramas y frases escritas a mano." loading="lazy" decoding="async">
+            <img src="assets/galeria/04-piedras-pajaritos.jpg" alt="Dos cuadros de marco verde oscuro con pajaritos de piedra sobre ramas y frases escritas a mano." loading="lazy" decoding="async" data-ed-img="pieza2.foto">
           </div>
           <div class="pieza__cuerpo">
-            <h3>Arte en piedras</h3>
-            <p>Piedras y ramas reales acomodadas para formar pajaritos, familias o escenas, con una frase escrita a mano. Marco profundo, fondo de lino.</p>
+            <h3 data-ed="pieza2.titulo">Arte en piedras</h3>
+            <p data-ed="pieza2.texto">Piedras y ramas reales acomodadas para formar pajaritos, familias o escenas, con una frase escrita a mano. Marco profundo, fondo de lino.</p>
             <ul class="pieza__lista"><li>Pajaritos</li><li>Familia</li><li>Frases</li><li>Duelo</li></ul>
             <button class="pieza__pedir" data-pieza="piedras">Pedir esta pieza</button>
           </div>
@@ -614,11 +627,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
         <article class="pieza aparece">
           <div class="pieza__foto">
             <span class="pieza__num">03</span>
-            <img src="assets/galeria/06-caja-personalizada.jpg" alt="Caja de regalo blanca abierta, impresa por dentro con una leyenda personalizada." loading="lazy" decoding="async">
+            <img src="assets/galeria/06-caja-personalizada.jpg" alt="Caja de regalo blanca abierta, impresa por dentro con una leyenda personalizada." loading="lazy" decoding="async" data-ed-img="pieza3.foto">
           </div>
           <div class="pieza__cuerpo">
-            <h3>Cajas de regalo</h3>
-            <p>Cajas rígidas con imán, impresas con el nombre, la fecha o el motivo. Se entregan listas para llenar, con listón del color que elijas.</p>
+            <h3 data-ed="pieza3.titulo">Cajas de regalo</h3>
+            <p data-ed="pieza3.texto">Cajas rígidas con imán, impresas con el nombre, la fecha o el motivo. Se entregan listas para llenar, con listón del color que elijas.</p>
             <ul class="pieza__lista"><li>Día del padre</li><li>Bodas</li><li>Temporada</li><li>Empresarial</li></ul>
             <button class="pieza__pedir" data-pieza="cajas">Pedir esta pieza</button>
           </div>
@@ -627,11 +640,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
         <article class="pieza aparece">
           <div class="pieza__foto">
             <span class="pieza__num">04</span>
-            <img src="assets/galeria/02-lego-empresarial.jpg" alt="Cuadro personalizado para una empresa: figura de LEGO, tractor y hojas bajo un logotipo impreso." loading="lazy" decoding="async">
+            <img src="assets/galeria/02-lego-empresarial.jpg" alt="Cuadro personalizado para una empresa: figura de LEGO, tractor y hojas bajo un logotipo impreso." loading="lazy" decoding="async" data-ed-img="pieza4.foto">
           </div>
           <div class="pieza__cuerpo">
-            <h3>Regalo empresarial</h3>
-            <p>La misma idea, para tu empresa: el logo, el puesto y la figura de cada persona. Sirve para reconocimientos, aniversarios y despedidas.</p>
+            <h3 data-ed="pieza4.titulo">Regalo empresarial</h3>
+            <p data-ed="pieza4.texto">La misma idea, para tu empresa: el logo, el puesto y la figura de cada persona. Sirve para reconocimientos, aniversarios y despedidas.</p>
             <ul class="pieza__lista"><li>Reconocimientos</li><li>Bienvenidas</li><li>Volumen</li></ul>
             <button class="pieza__pedir" data-pieza="empresarial">Pedir esta pieza</button>
           </div>
@@ -640,11 +653,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
         <article class="pieza aparece">
           <div class="pieza__foto">
             <span class="pieza__num">05</span>
-            <img src="assets/galeria/01-lego-futbol.jpg" alt="Cuadro con marco blanco y figuras de LEGO futbolistas frente a una imagen impresa de un estadio." loading="lazy" decoding="async">
+            <img src="assets/galeria/01-lego-futbol.jpg" alt="Cuadro con marco blanco y figuras de LEGO futbolistas frente a una imagen impresa de un estadio." loading="lazy" decoding="async" data-ed-img="pieza5.foto">
           </div>
           <div class="pieza__cuerpo">
-            <h3>Afición y equipos</h3>
-            <p>Para el que vive por su equipo: su figura con el uniforme, el escudo y el momento que no olvida, sobre el fondo que él elegiría.</p>
+            <h3 data-ed="pieza5.titulo">Afición y equipos</h3>
+            <p data-ed="pieza5.texto">Para el que vive por su equipo: su figura con el uniforme, el escudo y el momento que no olvida, sobre el fondo que él elegiría.</p>
             <ul class="pieza__lista"><li>Futbol</li><li>Ídolos</li><li>Equipos</li></ul>
             <button class="pieza__pedir" data-pieza="lego">Pedir esta pieza</button>
           </div>
@@ -661,8 +674,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
             </svg>
           </div>
           <div class="pieza__cuerpo">
-            <h3>Servilletas y etiquetas</h3>
-            <p>El detalle que amarra la mesa de tu evento: servilletas con el nombre y la fecha, y etiquetas adhesivas para botellas, frascos y recuerdos.</p>
+            <h3 data-ed="pieza6.titulo">Servilletas y etiquetas</h3>
+            <p data-ed="pieza6.texto">El detalle que amarra la mesa de tu evento: servilletas con el nombre y la fecha, y etiquetas adhesivas para botellas, frascos y recuerdos.</p>
             <ul class="pieza__lista"><li>Bautizos</li><li>Bodas</li><li>Botellas</li><li>Recuerdos</li></ul>
             <button class="pieza__pedir" data-pieza="servilletas">Pedir esta pieza</button>
           </div>
@@ -678,28 +691,28 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
     <div class="contenedor">
       <div class="encabezado aparece">
         <div>
-          <span class="kicker">Cómo se hace</span>
-          <h2>De tu idea a la pared,<br>en cuatro pasos.</h2>
+          <span class="kicker" data-ed="proceso.kicker">Cómo se hace</span>
+          <h2 data-ed="proceso.titulo">De tu idea a la pared,<br>en cuatro pasos.</h2>
         </div>
-        <p>No necesitas llegar con el diseño resuelto. Basta con que nos cuentes de quién es y para qué es.</p>
+        <p data-ed="proceso.intro">No necesitas llegar con el diseño resuelto. Basta con que nos cuentes de quién es y para qué es.</p>
       </div>
 
       <div class="proceso">
         <div class="paso aparece">
-          <h3>Nos cuentas</h3>
-          <p>Llenas el formulario de esta página o nos escribes por WhatsApp. Entre más nos digas de las personas, mejor queda la pieza.</p>
+          <h3 data-ed="paso1.titulo">Nos cuentas</h3>
+          <p data-ed="paso1.texto">Llenas el formulario de esta página o nos escribes por WhatsApp. Entre más nos digas de las personas, mejor queda la pieza.</p>
         </div>
         <div class="paso aparece">
-          <h3>Te cotizamos</h3>
-          <p>Te confirmamos el precio, el tamaño y la fecha real de entrega. Hasta ahí no hay ningún compromiso.</p>
+          <h3 data-ed="paso2.titulo">Te cotizamos</h3>
+          <p data-ed="paso2.texto">Te confirmamos el precio, el tamaño y la fecha real de entrega. Hasta ahí no hay ningún compromiso.</p>
         </div>
         <div class="paso aparece">
-          <h3>Aprobamos el diseño</h3>
-          <p>Te mandamos cómo va a quedar antes de armarla. Si algo no se parece, se cambia.</p>
+          <h3 data-ed="paso3.titulo">Aprobamos el diseño</h3>
+          <p data-ed="paso3.texto">Te mandamos cómo va a quedar antes de armarla. Si algo no se parece, se cambia.</p>
         </div>
         <div class="paso aparece">
-          <h3>Se arma y se entrega</h3>
-          <p>La armamos a mano, la empacamos y te la entregamos en Puebla o la mandamos por paquetería.</p>
+          <h3 data-ed="paso4.titulo">Se arma y se entrega</h3>
+          <p data-ed="paso4.texto">La armamos a mano, la empacamos y te la entregamos en Puebla o la mandamos por paquetería.</p>
         </div>
       </div>
     </div>
@@ -712,10 +725,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
     <div class="contenedor">
       <div class="encabezado aparece">
         <div>
-          <span class="kicker">Para cuándo</span>
-          <h2>¿Qué estás celebrando?</h2>
+          <span class="kicker" data-ed="ocasiones.kicker">Para cuándo</span>
+          <h2 data-ed="ocasiones.titulo">¿Qué estás celebrando?</h2>
         </div>
-        <p>Toca la ocasión y te llevamos al formulario con ese dato ya puesto.</p>
+        <p data-ed="ocasiones.intro">Toca la ocasión y te llevamos al formulario con ese dato ya puesto.</p>
       </div>
       <div class="ocasiones aparece" id="ocasiones"></div>
     </div>
@@ -728,10 +741,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
     <div class="contenedor">
       <div class="encabezado aparece">
         <div>
-          <span class="kicker">Galería</span>
-          <h2>Piezas que ya<br>están colgadas.</h2>
+          <span class="kicker" data-ed="galeria.kicker">Galería</span>
+          <h2 data-ed="galeria.titulo">Piezas que ya<br>están colgadas.</h2>
         </div>
-        <p>Cada una se hizo para alguien en particular. La tuya no se va a parecer a ninguna de estas.</p>
+        <p data-ed="galeria.intro">Cada una se hizo para alguien en particular. La tuya no se va a parecer a ninguna de estas.</p>
       </div>
       <div class="galeria" id="galeriaLista"></div>
       <p class="aviso-fotos" id="avisoFotos">Nota interna: estas imágenes son provisionales, recortadas de un video de Instagram. Reemplázalas por fotos originales en <code>assets/galeria/</code>.</p>
@@ -745,13 +758,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
     <div class="contenedor pedido">
 
       <div class="pedido__aparte aparece">
-        <span class="kicker">Tu pieza</span>
-        <h2>Cuéntanos qué<br>tienes en mente.</h2>
-        <p>Llena lo que sepas —lo demás lo resolvemos en el chat—. Al terminar se arma un mensaje ordenado que puedes revisar antes de enviarlo por WhatsApp.</p>
+        <span class="kicker" data-ed="pedido.kicker">Tu pieza</span>
+        <h2 data-ed="pedido.titulo">Cuéntanos qué<br>tienes en mente.</h2>
+        <p data-ed="pedido.intro">Llena lo que sepas —lo demás lo resolvemos en el chat—. Al terminar se arma un mensaje ordenado que puedes revisar antes de enviarlo por WhatsApp.</p>
         <ul class="pedido__pasos">
-          <li>Enviar este formulario no aparta la fecha ni confirma precio: es una solicitud de cotización.</li>
-          <li>Las fotos de referencia se mandan después, directo en el chat de WhatsApp.</li>
-          <li>Cada solicitud lleva un folio para que no se pierda entre los mensajes.</li>
+          <li data-ed="pedido.punto1">Enviar este formulario no aparta la fecha ni confirma precio: es una solicitud de cotización.</li>
+          <li data-ed="pedido.punto2">Las fotos de referencia se mandan después, directo en el chat de WhatsApp.</li>
+          <li data-ed="pedido.punto3">Cada solicitud lleva un folio para que no se pierda entre los mensajes.</li>
         </ul>
       </div>
 
@@ -849,36 +862,36 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
     <div class="contenedor">
       <div class="encabezado aparece">
         <div>
-          <span class="kicker">Preguntas</span>
-          <h2>Lo que siempre<br>nos preguntan.</h2>
+          <span class="kicker" data-ed="faq.kicker">Preguntas</span>
+          <h2 data-ed="faq.titulo">Lo que siempre<br>nos preguntan.</h2>
         </div>
-        <p>Y si falta algo, se pregunta por WhatsApp: contestamos ahí mismo.</p>
+        <p data-ed="faq.intro">Y si falta algo, se pregunta por WhatsApp: contestamos ahí mismo.</p>
       </div>
 
       <div class="preguntas aparece">
         <details class="pregunta">
-          <summary>¿Cuánto cuesta?</summary>
-          <div class="pregunta__cuerpo"><p>Depende del tamaño, del número de figuras y de qué tan detallado sea el fondo. Cuéntanos tu idea y te pasamos el precio exacto sin ningún compromiso.</p></div>
+          <summary data-ed="faq1.p">¿Cuánto cuesta?</summary>
+          <div class="pregunta__cuerpo"><p data-ed="faq1.r">Depende del tamaño, del número de figuras y de qué tan detallado sea el fondo. Cuéntanos tu idea y te pasamos el precio exacto sin ningún compromiso.</p></div>
         </details>
         <details class="pregunta">
-          <summary>¿Cuánto tardan en hacerla?</summary>
-          <div class="pregunta__cuerpo"><p>Varía según la pieza y la carga de trabajo de esa semana. La fecha real te la confirmamos al cotizar; por eso te pedimos en el formulario para cuándo la necesitas.</p></div>
+          <summary data-ed="faq2.p">¿Cuánto tardan en hacerla?</summary>
+          <div class="pregunta__cuerpo"><p data-ed="faq2.r">Varía según la pieza y la carga de trabajo de esa semana. La fecha real te la confirmamos al cotizar; por eso te pedimos en el formulario para cuándo la necesitas.</p></div>
         </details>
         <details class="pregunta">
-          <summary>¿Hacen envíos fuera de Puebla?</summary>
-          <div class="pregunta__cuerpo"><p>Sí, a todo México por paquetería. Considera que el traslado se suma al tiempo de elaboración, así que los pedidos foráneos conviene pedirlos con más días de anticipación.</p></div>
+          <summary data-ed="faq3.p">¿Hacen envíos fuera de Puebla?</summary>
+          <div class="pregunta__cuerpo"><p data-ed="faq3.r">Sí, a todo México por paquetería. Considera que el traslado se suma al tiempo de elaboración, así que los pedidos foráneos conviene pedirlos con más días de anticipación.</p></div>
         </details>
         <details class="pregunta">
-          <summary>¿Cómo mando fotos de referencia?</summary>
-          <div class="pregunta__cuerpo"><p>Directo en el chat de WhatsApp, después de enviar tu solicitud. Sirven mucho las fotos de cuerpo completo y de la cara de cada persona, y cualquier imagen que te haya gustado.</p></div>
+          <summary data-ed="faq4.p">¿Cómo mando fotos de referencia?</summary>
+          <div class="pregunta__cuerpo"><p data-ed="faq4.r">Directo en el chat de WhatsApp, después de enviar tu solicitud. Sirven mucho las fotos de cuerpo completo y de la cara de cada persona, y cualquier imagen que te haya gustado.</p></div>
         </details>
         <details class="pregunta">
-          <summary>¿Se parecen de verdad a las personas?</summary>
-          <div class="pregunta__cuerpo"><p>Esa es la gracia. Elegimos el pelo, el tono de piel y la ropa de cada figura a partir de tus fotos, y te mandamos el diseño para que lo apruebes antes de armarlo.</p></div>
+          <summary data-ed="faq5.p">¿Se parecen de verdad a las personas?</summary>
+          <div class="pregunta__cuerpo"><p data-ed="faq5.r">Esa es la gracia. Elegimos el pelo, el tono de piel y la ropa de cada figura a partir de tus fotos, y te mandamos el diseño para que lo apruebes antes de armarlo.</p></div>
         </details>
         <details class="pregunta">
-          <summary>¿Puedo pedir varias piezas iguales?</summary>
-          <div class="pregunta__cuerpo"><p>Sí. Para eventos y regalos de empresa trabajamos por volumen: dinos cuántas necesitas y para cuándo.</p></div>
+          <summary data-ed="faq6.p">¿Puedo pedir varias piezas iguales?</summary>
+          <div class="pregunta__cuerpo"><p data-ed="faq6.r">Sí. Para eventos y regalos de empresa trabajamos por volumen: dinos cuántas necesitas y para cuándo.</p></div>
         </details>
       </div>
     </div>
@@ -893,7 +906,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
     <div class="pie__rejilla">
       <div class="pie__marca">
         <span class="marca__texto">Entre Líneas<small>Puebla, México</small></span>
-        <p>Cuadros y regalos personalizados, armados a mano por Gaby y Marcela.</p>
+        <p data-ed="pie.texto">Cuadros y regalos personalizados, armados a mano por Gaby y Marcela.</p>
       </div>
       <div>
         <h3>Contacto</h3>
@@ -957,14 +970,16 @@ const CONFIG = {
 };
 
 /* w y h son las medidas reales del archivo. Van al HTML para que el
-   navegador reserve el espacio y la galería no brinque al cargar. */
-const GALERIA = [
-  { archivo:'03-lego-pareja.jpg',      w:540, h:700, pie:'Aniversario · figuras LEGO', alt:'Dos figuras de LEGO que representan a una pareja, con sus nombres escritos a mano debajo.' },
-  { archivo:'05-piedras-cable.jpg',    w:486, h:530, pie:'Arte en piedras · pajaritos', alt:'Cuadro con marco negro y pajaritos hechos de piedras acomodados sobre líneas que simulan cables.' },
-  { archivo:'02-lego-empresarial.jpg', w:476, h:530, pie:'Regalo empresarial', alt:'Cuadro personalizado para una empresa: figura de LEGO con sombrero, tractor y hojas, bajo un logotipo impreso.' },
-  { archivo:'04-piedras-pajaritos.jpg',w:540, h:380, pie:'Arte en piedras · pareja de cuadros', alt:'Dos cuadros de marco verde oscuro con pajaritos de piedra sobre ramas y frases escritas a mano.' },
-  { archivo:'01-lego-futbol.jpg',      w:480, h:330, pie:'Afición y equipos', alt:'Cuadro con marco blanco y tres figuras de LEGO futbolistas frente a una imagen impresa.' },
-  { archivo:'06-caja-personalizada.jpg',w:540, h:734, pie:'Cajas de regalo', alt:'Caja de regalo blanca abierta, impresa por dentro con la leyenda Feliz Día del Padre.' }
+   navegador reserve el espacio y la galería no brinque al cargar.
+   Es `let` porque el editor de la app de gestión puede reemplazarla entera:
+   ahí `url` puede ser un dataURL en vez de una ruta de assets/. */
+let GALERIA = [
+  { url:'assets/galeria/03-lego-pareja.jpg',      w:540, h:700, pie:'Aniversario · figuras LEGO', alt:'Dos figuras de LEGO que representan a una pareja, con sus nombres escritos a mano debajo.' },
+  { url:'assets/galeria/05-piedras-cable.jpg',    w:486, h:530, pie:'Arte en piedras · pajaritos', alt:'Cuadro con marco negro y pajaritos hechos de piedras acomodados sobre líneas que simulan cables.' },
+  { url:'assets/galeria/02-lego-empresarial.jpg', w:476, h:530, pie:'Regalo empresarial', alt:'Cuadro personalizado para una empresa: figura de LEGO con sombrero, tractor y hojas, bajo un logotipo impreso.' },
+  { url:'assets/galeria/04-piedras-pajaritos.jpg',w:540, h:380, pie:'Arte en piedras · pareja de cuadros', alt:'Dos cuadros de marco verde oscuro con pajaritos de piedra sobre ramas y frases escritas a mano.' },
+  { url:'assets/galeria/01-lego-futbol.jpg',      w:480, h:330, pie:'Afición y equipos', alt:'Cuadro con marco blanco y tres figuras de LEGO futbolistas frente a una imagen impresa.' },
+  { url:'assets/galeria/06-caja-personalizada.jpg',w:540, h:734, pie:'Cajas de regalo', alt:'Caja de regalo blanca abierta, impresa por dentro con la leyenda Feliz Día del Padre.' }
 ];
 
 const OCASIONES = ['Aniversario','Cumpleaños','Boda','Graduación','Día de las madres','Día del padre','Bautizo','San Valentín','Navidad','Regalo de empresa','Despedida','Solo porque sí'];
@@ -998,8 +1013,23 @@ document.body.classList.remove('no-js');
    ENLACES DE WHATSAPP
    ============================================================ */
 const waUrl = texto => 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(texto);
-$('#flotante').href = waUrl(CONFIG.saludo);
-$('#pieWa').href    = waUrl(CONFIG.saludo);
+/* Los dos enlaces fijos se repintan aparte porque el número puede cambiar
+   después, cuando llegue el contenido editado desde la app de gestión. */
+function pintarEnlacesWa(){
+  $('#flotante').href = waUrl(CONFIG.saludo);
+  $('#pieWa').href    = waUrl(CONFIG.saludo);
+  $('#pieWa').textContent = 'WhatsApp ' + telVisible(CONFIG.whatsapp);
+}
+/* 522221082115 → 222 108 2115. Si el número no trae los 12 dígitos
+   esperados se muestra tal cual: más vale un formato feo que un texto roto. */
+function telVisible(n){
+  const d = String(n || '').replace(/\D/g, '');
+  const sinLada = d.startsWith('52') ? d.slice(2) : d;
+  return sinLada.length === 10
+    ? sinLada.slice(0,3) + ' ' + sinLada.slice(3,6) + ' ' + sinLada.slice(6)
+    : String(n || '');
+}
+pintarEnlacesWa();
 $('#anio').textContent = new Date().getFullYear();
 
 /* ============================================================
@@ -1036,12 +1066,36 @@ $('#ocasiones').innerHTML = OCASIONES
   .map(o => '<button type="button" class="ocasion" data-ocasion="' + o + '">' + o + '</button>').join('');
 $('#lista-ocasiones').innerHTML = OCASIONES.map(o => '<option value="' + o + '"></option>').join('');
 
-$('#galeriaLista').innerHTML = GALERIA.map((g,i) =>
-  '<button type="button" class="galeria__item" data-i="' + i + '">' +
-    '<img src="assets/galeria/' + g.archivo + '" alt="' + g.alt + '" width="' + g.w + '" height="' + g.h + '" loading="lazy" decoding="async">' +
-    '<span class="galeria__pie">' + g.pie + '</span>' +
-  '</button>'
-).join('');
+/* La galería se arma con nodos, no concatenando HTML: desde que el pie y la
+   descripción los puede escribir Gaby desde la app de gestión, dejaron de ser
+   texto de confianza. Con createElement + textContent no hay forma de que una
+   comilla o un <script> en un pie se conviertan en marcado. */
+function pintarGaleria(){
+  const cont = $('#galeriaLista');
+  cont.textContent = '';
+  GALERIA.forEach((g, i) => {
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'galeria__item';
+    boton.dataset.i = String(i);
+
+    const img = document.createElement('img');
+    img.src = g.url;
+    img.alt = g.alt || '';
+    if (g.w) img.width  = g.w;
+    if (g.h) img.height = g.h;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+
+    const pie = document.createElement('span');
+    pie.className = 'galeria__pie';
+    pie.textContent = g.pie || '';
+
+    boton.append(img, pie);
+    cont.appendChild(boton);
+  });
+}
+pintarGaleria();
 
 /* ============================================================
    VISOR DE IMAGEN
@@ -1054,9 +1108,9 @@ let indiceVisor = 0, ultimoFoco = null;
 function mostrarEnVisor(i){
   indiceVisor = (i + GALERIA.length) % GALERIA.length;
   const g = GALERIA[indiceVisor];
-  visorImg.src = 'assets/galeria/' + g.archivo;
-  visorImg.alt = g.alt;
-  visorPie.textContent = g.pie;
+  visorImg.src = g.url;
+  visorImg.alt = g.alt || '';
+  visorPie.textContent = g.pie || '';
 }
 function abrirVisor(i){
   mostrarEnVisor(i);
@@ -1434,6 +1488,182 @@ if ('IntersectionObserver' in window){
 } else {
   $$('.aparece').forEach(el => el.classList.add('visible'));
 }
+
+/* ============================================================
+   PUERTA PARA EL CONTENIDO EDITADO
+   ============================================================
+   Lo único que este script le expone al módulo del CMS. Está aquí y no
+   al revés a propósito: el módulo puede fallar entero —CDN caído, sin
+   internet, Firestore bloqueado— y la página sigue funcionando con los
+   textos y las fotos que trae el HTML. El formulario de pedidos, que es
+   lo que de verdad da dinero, no depende de Firebase para nada.
+   ============================================================ */
+window.EL_SITIO = {
+  aplicarGaleria(lista){
+    if (!Array.isArray(lista) || !lista.length) return;
+    GALERIA = lista;
+    pintarGaleria();
+    if (visor.hasAttribute('open')) cerrarVisor();
+  },
+  aplicarWhatsapp(numero){
+    const d = String(numero || '').replace(/\D/g, '');
+    // Tiene que ser 52 + 10 dígitos, ni más ni menos: un rango de 10 a 15 dejaba
+    // pasar números sin lada de país que rompen wa.me sin ningún error visible.
+    if (!/^52\d{10}$/.test(d)) return;   // formato roto: se queda el de fábrica
+    CONFIG.whatsapp = d;
+    pintarEnlacesWa();
+    refrescar();          // el enlace de "Enviar por WhatsApp" del formulario
+  }
+};
+</script>
+
+<!-- ============================================================
+     CONTENIDO EDITABLE — módulo aparte, a propósito
+     ============================================================
+     Va separado del script de arriba y con type="module" para que sea
+     imposible que una falla suya rompa el formulario. Si el CDN de
+     Firebase no carga, este bloque entero no corre y la página se ve
+     exactamente como está escrita en el HTML.
+
+     Usa Firestore Lite (sin canal en vivo, sin caché offline): la
+     página solo necesita LEER una vez lo que Gaby publicó.
+     ============================================================ -->
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getFirestore, doc, getDoc }
+  from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-lite.js';
+
+const FIREBASE = {
+  apiKey:            'AIzaSyCXc2Yv3WBv8aCdYbELyFGsXMr7ggNe5pQ',
+  authDomain:        'entrelineas-gestion.firebaseapp.com',
+  projectId:         'entrelineas-gestion',
+  storageBucket:     'entrelineas-gestion.firebasestorage.app',
+  messagingSenderId: '904851029446',
+  appId:             '1:904851029446:web:adffaf4b66273e761846c7'
+};
+const RAIZ = 'negocios/entrelineas';
+
+/* ── marca sencilla → nodos ────────────────────────────────────
+   Gaby no sabe HTML pero sí sabe poner *asteriscos* en WhatsApp.
+   Se convierte a <strong>/<em>/<br> construyendo NODOS, nunca
+   asignando innerHTML: el texto viene de una base de datos y no hay
+   que confiar en él aunque lo haya escrito ella. */
+function nodosDeMarca(texto){
+  const frag = document.createDocumentFragment();
+  const partes = String(texto).split(/(\*[^*\n]+\*|_[^_\n]+_)/g);
+  for (const parte of partes){
+    if (!parte) continue;
+    const negrita = parte.length > 2 && parte.startsWith('*') && parte.endsWith('*');
+    const cursiva = parte.length > 2 && parte.startsWith('_') && parte.endsWith('_');
+    const crudo   = (negrita || cursiva) ? parte.slice(1, -1) : parte;
+    const destino = negrita ? document.createElement('strong')
+                  : cursiva ? document.createElement('em')
+                  : frag;
+    // los saltos de línea se vuelven <br>, como en WhatsApp
+    crudo.split('\n').forEach((linea, i) => {
+      if (i) destino.appendChild(document.createElement('br'));
+      destino.appendChild(document.createTextNode(linea));
+    });
+    if (destino !== frag) frag.appendChild(destino);
+  }
+  return frag;
+}
+
+/* Solo se aceptan dos formas de imagen: un archivo del propio sitio, o
+   una foto guardada en Firestore. Cualquier otra cosa (http://, javascript:,
+   un data: que venga escrito en el documento) se ignora. */
+const esRutaDelSitio = r => typeof r === 'string' && /^assets\/[\w./-]+$/.test(r) && !r.includes('..');
+const esIdDeFoto     = r => typeof r === 'string' && /^foto-\d{2}$/.test(r);
+
+const MIMES = ['image/jpeg', 'image/webp', 'image/png'];
+const cacheFotos = new Map();
+
+async function urlDeFoto(db, id){
+  if (cacheFotos.has(id)) return cacheFotos.get(id);
+  const promesa = (async () => {
+    const snap = await getDoc(doc(db, RAIZ + '/sitioFotos', id));
+    if (!snap.exists()) return null;
+    const d = snap.data();
+    if (!MIMES.includes(d.mime)) return null;
+    const bytes = d.imagen && typeof d.imagen.toUint8Array === 'function'
+      ? d.imagen.toUint8Array() : null;
+    if (!bytes || !bytes.length) return null;
+    return URL.createObjectURL(new Blob([bytes], { type: d.mime }));
+  })().catch(e => { console.warn('foto ' + id, e); return null; });
+  cacheFotos.set(id, promesa);
+  return promesa;
+}
+
+/* Una imagen editada solo reemplaza a la de fábrica cuando ya se pudo
+   resolver: si la foto no está, se queda la que trae el HTML en vez de
+   dejar un hueco. */
+async function resolverImagen(db, ref){
+  if (esRutaDelSitio(ref)) return ref;
+  if (esIdDeFoto(ref))     return await urlDeFoto(db, ref);
+  return null;
+}
+
+const leerJson = (s, respaldo) => {
+  if (typeof s !== 'string' || !s) return respaldo;
+  try { const v = JSON.parse(s); return v && typeof v === 'object' ? v : respaldo; }
+  catch (e) { console.warn('contenido ilegible', e); return respaldo; }
+};
+
+async function hidratar(){
+  const app = initializeApp(FIREBASE, 'sitio-publico');
+  const db  = getFirestore(app);
+
+  const snap = await getDoc(doc(db, RAIZ + '/sitio', 'publico'));
+  if (!snap.exists()) return;
+  const d = snap.data() || {};
+
+  // ── textos ──────────────────────────────────────────────────
+  const textos = leerJson(d.textosJson, {});
+  document.querySelectorAll('[data-ed]').forEach(el => {
+    const v = textos[el.dataset.ed];
+    if (typeof v !== 'string') return;
+    if (!v.trim()) { el.hidden = true; return; }   // vaciar un campo lo esconde
+    el.hidden = false;
+    el.textContent = '';
+    el.appendChild(nodosDeMarca(v));
+  });
+
+  // ── imágenes fijas ──────────────────────────────────────────
+  const imagenes = leerJson(d.imagenesJson, {});
+  await Promise.all(Array.from(document.querySelectorAll('[data-ed-img]')).map(async el => {
+    const conf = imagenes[el.dataset.edImg];
+    if (!conf || typeof conf !== 'object') return;
+    if (typeof conf.alt === 'string' && conf.alt.trim()) el.alt = conf.alt;
+    const url = await resolverImagen(db, conf.ref);
+    if (url) el.src = url;
+  }));
+
+  // ── galería ─────────────────────────────────────────────────
+  const galeria = leerJson(d.galeriaJson, null);
+  if (Array.isArray(galeria) && galeria.length){
+    const lista = (await Promise.all(galeria.slice(0, 24).map(async g => {
+      if (!g || typeof g !== 'object') return null;
+      const url = await resolverImagen(db, g.ref);
+      if (!url) return null;
+      return {
+        url,
+        pie: typeof g.pie === 'string' ? g.pie.slice(0, 200) : '',
+        alt: typeof g.alt === 'string' ? g.alt.slice(0, 300) : '',
+        // entero positivo y hasta 4000: cualquier otra cosa (negativo, decimal,
+        // gigante) se deja en 0 en vez de colarse tal cual al layout
+        w: (Number.isInteger(g.w) && g.w > 0 && g.w <= 4000) ? g.w : 0,
+        h: (Number.isInteger(g.h) && g.h > 0 && g.h <= 4000) ? g.h : 0
+      };
+    }))).filter(Boolean);
+    if (lista.length) window.EL_SITIO.aplicarGaleria(lista);
+  }
+
+  // ── número de WhatsApp ──────────────────────────────────────
+  if (typeof d.whatsapp === 'string') window.EL_SITIO.aplicarWhatsapp(d.whatsapp);
+}
+
+// Nunca se le grita al visitante por esto: si falla, se queda lo de fábrica.
+hidratar().catch(e => console.warn('contenido editado no disponible:', e));
 </script>
 </body>
 </html>
