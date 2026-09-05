@@ -911,7 +911,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
       <div>
         <h3>Contacto</h3>
         <ul>
-          <li><a id="pieWa" href="#" rel="noopener">WhatsApp 222 108 2115</a></li>
+          <li><a id="pieWa" href="#" rel="noopener">WhatsApp 222 383 5447</a></li>
           <li><a href="https://instagram.com/entrelineas.myg" target="_blank" rel="noopener">Instagram @entrelineas.myg</a></li>
         </ul>
       </div>
@@ -960,7 +960,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
    CONFIGURACIÓN — lo único que hay que tocar para reutilizar
    ============================================================ */
 const CONFIG = {
-  whatsapp: '522221082115',            // 52 + lada + número, sin espacios
+  // El número del NEGOCIO, no el personal de Gaby (ese es el 222 108 2115, y hasta el
+  // 4-sep-2026 la página mandaba ahí por error). 52 + lada + número, sin espacios ni
+  // el "1" viejo de celular: wa.me lo quiere así.
+  whatsapp: '522223835447',
   instagram: 'entrelineas.myg',
   saludo: 'Hola Entre Líneas, vi su página y me interesa una pieza.',
   // Margen recomendado en DÍAS HÁBILES antes de la fecha del evento.
@@ -1020,7 +1023,7 @@ function pintarEnlacesWa(){
   $('#pieWa').href    = waUrl(CONFIG.saludo);
   $('#pieWa').textContent = 'WhatsApp ' + telVisible(CONFIG.whatsapp);
 }
-/* 522221082115 → 222 108 2115. Si el número no trae los 12 dígitos
+/* 522223835447 → 222 383 5447. Si el número no trae los 12 dígitos
    esperados se muestra tal cual: más vale un formato feo que un texto roto. */
 function telVisible(n){
   const d = String(n || '').replace(/\D/g, '');
